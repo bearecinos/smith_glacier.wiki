@@ -1,5 +1,5 @@
 
-# Welcome to the documentation website for the `smith_glacier` repo!
+# Welcome to the documentation website for `smith_glacier`
 
 This repository consist of several experiments with [Fenics_ice](https://github.com/EdiGlacUQ/fenics_ice) over Smith, Pope, and Kohler Glaciers. They are three narrow ∼ 10 km wide, interconnected West Antarctic ice streams.
 
@@ -12,18 +12,16 @@ The code has been developed to:
 
 And to carry out the following experiments with the model:
 
-3. Invert for basal drag and ice stiffness by minimizing the difference between model and observed ice velocities.
-4. Run the eigendecomposition of the Hessian matrix of the model-observations misfit. This will allow us to multiply by the inverse of the covariance matrix of the basal drag/ice stiffness. 
-5. Then the model will project the covariance on a linearization of the time-dependent ice sheet model (again using Automatic Differentiation to generate the linearization) to estimate the growth of QoI uncertainty over time (e.g. Ice mass loss).
+3. Invert for basal drag and ice stiffness by minimizing the difference between model and observed ice velocities (*J<sup>c</sup><sub>mis</sub>*).
+4. Run the eigendecomposition of the Hessian matrix of the model-observations misfit *J<sup>c</sup><sub>mis</sub>* and multiply this by the inverse of the covariance matrix of the basal drag/ice stiffness. 
+5. And finally project this covariance on a linearization of the time-dependent ice sheet model (again using Automatic Differentiation to generate the linearization) to estimate the growth of QoI (Quantity of Interest) uncertainty over time (e.g. Ice mass loss).
 
 Resources
 ---------
 
-- [Introduction](introduction)
-- [Installation](how-to-install)
+- [Introduction](Introduction)
+- [Installation](How-to-install)
 - [Usage and Workflow](workflow)
-    1. [Pre-processing stages]()
-    2. [Running stages]()
 
 Repository structure:
 ---------------------

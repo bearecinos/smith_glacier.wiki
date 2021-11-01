@@ -1,0 +1,110 @@
+
+The code in this repository consist on a mix of Python and shell scripts,
+but it has important dependencies which can be installed by the following
+instructions.
+
+All the required packages should work on any linux based systems. The code has been tested in Python 3.8.
+
+Prerequisites
+-------------
+
+- [Anaconda](https://docs.conda.io/en/latest/) or [miniconda](https://docs.conda.io/en/latest/miniconda.html). 
+- [Git](https://git-scm.com/)
+
+> For the tools above please follow the official documentation.
+
+`fenics_ice` installation
+-------------------------
+
+This repository depends on [Fenics_ice](https://github.com/EdiGlacUQ/fenics_ice). For the installation of this tool, please follow the instructions below:
+
+1. Clone the repository (ssh recommended) 
+
+~~~
+$ git clone git@github.com:EdiGlacUQ/fenics_ice.git
+$ cd fenics_ice
+~~~
+
+2. Run installation script [install.sh](https://github.com/EdiGlacUQ/fenics_ice/blob/main/install.sh). Make sure to modify this [line](https://github.com/EdiGlacUQ/fenics_ice/blob/main/install.sh#L22) in the case that your conda installation is not in your home directory. 
+
+~~~
+$ source install.sh
+~~~
+
+3. Test your installation by:
+
+~~~
+$ conda activate fenics_ice
+(fenics_ice)$ pytest .
+~~~
+or the following to run test in parallel: 
+~~~
+(fenics_ice)$ mpiexec -np 2 pytest .
+~~~
+
+4. Make sure you add to your `.bashrc` a path to the `fenics_ice` repo:
+
+~~~
+export FENICS_ICE_BASE_DIR="path/to/fenics_ice"
+~~~
+
+`MMGTools` installation
+-----------------------
+The code also requires a local [MMGTools](http://www.mmgtools.org/) installation to create the adaptive mesh. The best way of installing this extra software is to download the binaries for linux from this [link](http://www.mmgtools.org/mmg-remesher-downloads).
+
+1. Download `mmg-5.5.2-Linux-4.4.0-193-generic-appli.tar.gz`
+2. Extract the content and copy `mmg2d_O3` binary file to a `user/local/bin` directory, as this makes it easier to append the program to the conda environment:
+
+~~~
+cp mmg2/bin/mmg2d_03 /home/user/bin/.
+~~~
+
+3. Make sure this binary file is an executable and has the right permissions:
+
+~~~
+chmod +x mmg2d_03
+~~~
+
+You can test this by:
+~~~
+mmg2d_03 -h
+~~~
+
+You should be able to see the help of this particular tool. Check the configuration instructions for more information on how to link this to the conda environment.  
+
+Dependencies outside of `fenics_ice` environment
+----------------------------------------------
+
+If you dont want to modify your existent `fenics_ice` environment I recommend that you clone it and add the dependencies listed below, either by using [conda](https://docs.conda.io/projects/conda/en/latest/index.html) or [pip](https://docs.python.org/3/installing/).
+
+To clone the environment simply do: 
+ 
+~~~
+conda create --name fice_tools --clone fenics_ice
+~~~
+
+> **Note:** cloning the environment is not necessary but I wanted to keep `fenics_ice` development separately from this set of glacier experiments.
+
+~~~
+(fice_tools)$ pip install affine configobj gmsh shapely xarray rasterio
+~~~
+
+or 
+
+~~~
+(fice_tools)$ conda install c conda-forge affine configobj gmsh shapely xarray rasterio
+~~~
+
+
+
+Install the `smith_glacier` repo
+-------------------------------
+
+Clone the latest repository version:
+
+~~~
+git clone git@github.com:bearecinos/smith_glacier.git
+~~~
+
+Click on [Usages-Workflow]() to learn how to run the experiments and how to configure the repository.
+
