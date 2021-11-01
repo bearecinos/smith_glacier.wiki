@@ -21,7 +21,7 @@ Resources
 
 - [Introduction](introduction)
 - [Installation](how-to-install)
-- [Workflow](workflow)
+- [Usage and Workflow](workflow)
     1. [Pre-processing stages]()
     2. [Running stages]()
 
