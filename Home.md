@@ -21,7 +21,7 @@ Resources
 
 - [Introduction](Introduction)
 - [Installation](How-to-install)
-- [Usage and Workflow](workflow)
+- [Usage and Workflow](Usage-and-workflow.md)
 
 Repository structure:
 ---------------------
