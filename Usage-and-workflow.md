@@ -47,7 +47,7 @@ Workflow
   1. [Mesh generation](https://github.com/bearecinos/smith_glacier/wiki/Preprocessing-stages#mesh-generation)
   2. [Gridded data](https://github.com/bearecinos/smith_glacier/wiki/Preprocessing-stages#gridded-datasets)
 
-- [Running stages]()
+- [Running stages](Running-stages)
   1. [Run inversion]()
   2. [Run l-curve experiments]()
   3. [Run eigendecomposition]()

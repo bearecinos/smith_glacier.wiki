@@ -1,4 +1,4 @@
-**Important!** before running any of the routines describe below, make sure you have right paths to the input and output in `setpath.sh` and `config.ini` and that you have activated the conda environment:
+**Important :warning:** before running any of the routines describe below, make sure you have right paths to the input and output in `setpath.sh` and `config.ini` and that you have activated the conda environment:
 
 ~~~
 (base) $ conda activate fice_tools
