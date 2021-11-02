@@ -114,5 +114,5 @@ $ mkdir input_data
 $ mkdir output
 ~~~
 
-Click on [Usages-Workflow]() to learn how to run the experiments and how to configure the repository.
+Click on [Usages-Workflow](Usage-and-workflow) to learn how to run the experiments and how to configure the repository.
 
