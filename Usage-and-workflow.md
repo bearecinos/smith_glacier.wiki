@@ -1,3 +1,8 @@
+Meshtools
+---------
+
+`meshtools` has become an inner python module that host various useful functions for the pre-procesing stages under [meshtools.py](https://github.com/bearecinos/smith_glacier/blob/main/meshtools/meshtools.py) with no particular order or classification (yet!) but it will be possible to divide this in the future into extra `.py` files or classes.
+
 Data input
 ----------
 
