@@ -106,5 +106,13 @@ Clone the latest repository version:
 git clone git@github.com:bearecinos/smith_glacier.git
 ~~~
 
+**Do not forget to create an `input_data` and `output` directory after cloning the repository** 
+
+~~~
+$ cd smith_glacier
+$ mkdir input_data
+$ mkdir output
+~~~
+
 Click on [Usages-Workflow]() to learn how to run the experiments and how to configure the repository.
 
