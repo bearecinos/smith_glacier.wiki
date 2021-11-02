@@ -2,8 +2,9 @@
   * [Introduction](Introduction)
   * [Installation](How-to-install)
   * [Usage and Workflow](Usage-and-workflow)
-    * [Data input]()
-    * [Configuration files]()
+    * [Data input](https://github.com/bearecinos/smith_glacier/wiki/Usage-and-workflow#data-input)
+    * [Configuration files](https://github.com/bearecinos/smith_glacier/wiki/Usage-and-workflow#configuration-files)
+    * [Output](https://github.com/bearecinos/smith_glacier/wiki/Usage-and-workflow#output-directory)
     * [Preprocessing stages]()
       1. Mesh generation
       2. Gridded data 

@@ -1,5 +1,5 @@
 
-# Welcome to the documentation website for `smith_glacier`
+# Welcome to the documentation wiki for `smith_glacier`
 
 This repository consist of several experiments with [Fenics_ice](https://github.com/EdiGlacUQ/fenics_ice) over Smith, Pope, and Kohler Glaciers. They are three narrow ∼ 10 km wide, interconnected West Antarctic ice streams.
 
@@ -21,7 +21,7 @@ Resources
 
 - [Introduction](Introduction)
 - [Installation](How-to-install)
-- [Usage and Workflow](Usage-and-workflow.md)
+- [Usage and Workflow](Usage-and-workflow)
 
 Repository structure:
 ---------------------
