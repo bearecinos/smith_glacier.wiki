@@ -70,12 +70,12 @@ You can test this by:
 mmg2d_03 -h
 ~~~
 
-You should be able to see the help of this particular tool. Check the configuration instructions for more information on how to link this to the conda environment.  
+You should be able to see the help of this particular tool. Check the [configuration instructions](https://github.com/bearecinos/smith_glacier/wiki/Usage-and-workflow#configuration-files) for more information on how to link this file to your conda environment.  
 
 Dependencies outside of `fenics_ice` environment
 ----------------------------------------------
 
-If you dont want to modify your existent `fenics_ice` environment I recommend that you clone it and add the dependencies listed below, either by using [conda](https://docs.conda.io/projects/conda/en/latest/index.html) or [pip](https://docs.python.org/3/installing/).
+If you don't want to modify your existent `fenics_ice` environment I recommend that you clone it and add the dependencies listed below, either by using [conda](https://docs.conda.io/projects/conda/en/latest/index.html) or [pip](https://docs.python.org/3/installing/).
 
 To clone the environment simply do: 
  
