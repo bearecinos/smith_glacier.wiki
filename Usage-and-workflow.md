@@ -14,7 +14,7 @@ To generate each of these fields and the model mesh over the study region we use
 - For the bed, thickness and surface elevation we use [BedMachine Antarctica v2.0](https://sites.ps.uci.edu/morlighem/dataproducts/bedmachine-antarctica/)
 - For velocity observations we use [ASE Time Series - Ice Velocity](https://nsidc.org/data/nsidc-0545)
 - The SMB is taken as a constant gridded data set equal to: 0.38 mm s.le.
-- For estimating the field for B glen (beta), we use a temperature and elevation data provided by Frank Pattyn (*press comm*, [Frank Pattyn, 2010](http://homepages.ulb.ac.be/~fpattyn/papers/Pattyn2010_EPSL.pdf)).
+- For estimating the field for B glen (beta), we use a temperature and elevation data provided by Frank Pattyn (*press comm*, [Frank Pattyn, 2010](http://homepages.ulb.ac.be/~fpattyn/papers/Pattyn2010_EPSL.pdf), `Temperature.mat` and `Z.mat` data sets).
 
 To generate the adaptive mesh we use a combination of Velocity time series from ASE and BedMachine.
 
@@ -40,5 +40,15 @@ Output directory
 Each output directory is label with a number and a string indicating to which processing stage does it belong. e.g. (`01_mesh`, `02_gridded_data`, `03_run_inv`). Each running routine will generate its own output.
 
 
+Workflow
+--------
 
+- [Preprocessing stages](): needed before running `fenics_ice`
+  1. [Mesh generation]()
+  2. [Gridded data]() 
 
+- [Running stages]()
+  1. [Run inversion]()
+  2. [Run l-curve experiments]()
+  3. [Run eigendecomposition]()
+  4. 
