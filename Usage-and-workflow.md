@@ -43,9 +43,9 @@ Each output directory is label with a number and a string indicating to which pr
 Workflow
 --------
 
-- [Preprocessing stages](): needed before running `fenics_ice`
-  1. [Mesh generation]()
-  2. [Gridded data]() 
+- [Preprocessing stages](Preprocessing-stages): needed before running `fenics_ice`
+  1. [Mesh generation](https://github.com/bearecinos/smith_glacier/wiki/Preprocessing-stages#mesh-generation)
+  2. [Gridded data](https://github.com/bearecinos/smith_glacier/wiki/Preprocessing-stages#gridded-datasets)
 
 - [Running stages]()
   1. [Run inversion]()

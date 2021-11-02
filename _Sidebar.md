@@ -5,9 +5,9 @@
     * [Data input](https://github.com/bearecinos/smith_glacier/wiki/Usage-and-workflow#data-input)
     * [Configuration files](https://github.com/bearecinos/smith_glacier/wiki/Usage-and-workflow#configuration-files)
     * [Output](https://github.com/bearecinos/smith_glacier/wiki/Usage-and-workflow#output-directory)
-    * [Preprocessing stages]()
-      1. Mesh generation
-      2. Gridded data 
+    * [Preprocessing stages](Preprocessing-stages)
+      1. [Mesh generation](https://github.com/bearecinos/smith_glacier/wiki/Preprocessing-stages#mesh-generation)
+      2. [Gridded data](https://github.com/bearecinos/smith_glacier/wiki/Preprocessing-stages#gridded-datasets) 
     * [Running stages]()
         1. Running Simulations
         2. Run l-curve experiments
