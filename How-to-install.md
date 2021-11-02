@@ -1,9 +1,8 @@
 
 The code in this repository consist on a mix of Python and shell scripts,
-but it has important dependencies which can be installed by the following
-instructions.
+but it requires key dependencies which can be installed following the steps describe in this documentation.
 
-All the required packages should work on any linux based systems. The code has been tested in Python 3.8.
+All the required packages should work on any linux-based system. The code has been tested in **Python 3.8**.
 
 Prerequisites
 -------------
@@ -25,7 +24,7 @@ $ git clone git@github.com:EdiGlacUQ/fenics_ice.git
 $ cd fenics_ice
 ~~~
 
-2. Run installation script [install.sh](https://github.com/EdiGlacUQ/fenics_ice/blob/main/install.sh). Make sure to modify this [line](https://github.com/EdiGlacUQ/fenics_ice/blob/main/install.sh#L22) in the case that your conda installation is not in your home directory. 
+2. Run installation script [install.sh](https://github.com/EdiGlacUQ/fenics_ice/blob/main/install.sh). Make sure to modify this [line](https://github.com/EdiGlacUQ/fenics_ice/blob/main/install.sh#L22), in the case that your conda installation is not in your home directory. 
 
 ~~~
 $ source install.sh
@@ -37,7 +36,7 @@ $ source install.sh
 $ conda activate fenics_ice
 (fenics_ice)$ pytest .
 ~~~
-or the following to run test in parallel: 
+or by running the test in parallel: 
 ~~~
 (fenics_ice)$ mpiexec -np 2 pytest .
 ~~~
@@ -75,7 +74,7 @@ You should be able to see the help of this particular tool. Check the [configura
 Dependencies outside of `fenics_ice` environment
 ----------------------------------------------
 
-If you don't want to modify your existent `fenics_ice` environment I recommend that you clone it and add the dependencies listed below, either by using [conda](https://docs.conda.io/projects/conda/en/latest/index.html) or [pip](https://docs.python.org/3/installing/).
+If you don't want to modify your existent `fenics_ice` environment, you should just clone it and add the dependencies listed below, either by using [conda](https://docs.conda.io/projects/conda/en/latest/index.html) or [pip](https://docs.python.org/3/installing/).
 
 To clone the environment simply do: 
  
@@ -83,7 +82,7 @@ To clone the environment simply do:
 conda create --name fice_tools --clone fenics_ice
 ~~~
 
-> **Note:** cloning the environment is not necessary but I wanted to keep `fenics_ice` development separately from this set of glacier experiments.
+> **Note:** cloning the environment is not necessary, but I just like having environments for different projects, it keeps the tools organise.
 
 ~~~
 (fice_tools)$ pip install affine configobj gmsh shapely xarray rasterio
@@ -95,6 +94,7 @@ or
 (fice_tools)$ conda install c conda-forge affine configobj gmsh shapely xarray rasterio
 ~~~
 
+> If I forgot something please raise an issue!
 
 
 Install the `smith_glacier` repo
@@ -106,7 +106,7 @@ Clone the latest repository version:
 git clone git@github.com:bearecinos/smith_glacier.git
 ~~~
 
-**Do not forget to create an `input_data` and `output` directory after cloning the repository** 
+**Don't forget to create an `input_data` and `output` directory after cloning the repository** 
 
 ~~~
 $ cd smith_glacier
