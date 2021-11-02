@@ -85,4 +85,6 @@ There are three scripts in [`/smith_glacier/scripts/prepro_stages/02_gridded_dat
 (fice_tool) $ python vel_file.py
 ~~~
 
+> Note :warning:: this need to be check by Dan at some point...
+
 **All the above routines will output to `$OUTPUT_DIR/02_gridded_data`**
