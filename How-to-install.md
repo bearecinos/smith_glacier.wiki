@@ -85,13 +85,19 @@ conda create --name fice_tools --clone fenics_ice
 > **Note:** cloning the environment is not necessary, but I just like having environments for different projects, it keeps the tools organise.
 
 ~~~
-(fice_tools)$ pip install affine configobj gmsh shapely xarray rasterio
+(fice_tools)$ pip install affine configobj gmsh shapely xarray rasterio pyproj joblib
 ~~~
 
 or 
 
 ~~~
 (fice_tools)$ conda install c conda-forge affine configobj gmsh shapely xarray rasterio
+~~~
+
+- Install [salem](https://github.com/fmaussion/salem) library useful for plotting maps and dealing with coordinates. Here we use it to read in `.tiff` ITSLive velocity files into `xarray.Dataset`'s.
+
+~~~
+(fice_tools)$ pip install git+https://github.com/fmaussion/salem.git
 ~~~
 
 > If I forgot something please raise an issue!

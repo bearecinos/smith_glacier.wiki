@@ -17,7 +17,7 @@ To run `fenics_ice` on a real glacier domain we need the following gridded data 
 To generate each of these fields and the model mesh over the study region we use:
 
 - For the bed, thickness and surface elevation we use [BedMachine Antarctica v2.0](https://sites.ps.uci.edu/morlighem/dataproducts/bedmachine-antarctica/)
-- For velocity observations we use [ASE Time Series - Ice Velocity](https://nsidc.org/data/nsidc-0545)
+- For velocity observations we use [ASE Time Series - Ice Velocity](https://nsidc.org/data/nsidc-0545) and [ITSLive Antarctica v2.0](https://its-live.jpl.nasa.gov/)
 - The SMB is taken as a constant gridded data set equal to: 0.38 mm s.le.
 - For estimating the field for B glen (beta), we use a temperature and elevation data provided by Frank Pattyn (*press comm*, [Frank Pattyn, 2010](http://homepages.ulb.ac.be/~fpattyn/papers/Pattyn2010_EPSL.pdf), `Temperature.mat` and `Z.mat` data sets).
 
