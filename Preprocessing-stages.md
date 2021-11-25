@@ -85,32 +85,30 @@ This will generate a `.h5` file with velocity data for smith glacier domain. The
 `generate_vel_files.py` usage
 -----------------------------
 
-- **By default** it generates a gridded data set with composite velocities (mean 1995-2016) taken from MEaSUREs Antarctica v2.0.
+**By default** it generates a gridded data set with composite velocities (mean 1995-2016) taken from MEaSUREs Antarctica v2.0.
 ~~~
 (fice_tool) $ python generate_vel_files.py
 ~~~
 
-- The user can choose which product to use for the composite velocities:
+The user can choose which product to use for the composite velocities:
  
 ~~~
 (fice_tool) $ python generate_vel_files.py -composite 'itslive'
 ~~~
 
-- Cloud point velocities and their uncertainty with no invalid data (no nan's) can also be added for a specific year in the ASE-Time series of Ice velocity (2010).
+Cloud point velocities and their uncertainty with no invalid data (no nan's) can also be added for a specific year in the ASE-Time series of Ice velocity (2010).
 
 ~~~
 (fice_tool) $ python generate_vel_files.py -composite 'itslive' -add_cloud_data
 ~~~
 
-- Additionally, extra velocity points from ITSlive 2011 can be added to the ASE 2010 velocities to improve the coverage of could point data.
+Additionally, extra velocity points from ITSlive 2011 can be added to the ASE 2010 velocities to improve the coverage of could point data.
 
 ~~~
 (fice_tool) $ python generate_vel_files.py -composite 'itslive' -add_cloud_data -add_extra_data_to_cloud
 ~~~
  
-The code generates a `.h5` file, with the corresponding **velocity file suffix**, depending on what has been chosen as data e.g.:
-
-- `smith_obs_vel_measures-comp_ase-istlive-cloud.h5`: this file will correspond to the command:
+The code generates a `.h5` file, with the corresponding **velocity file suffix**, depending on what has been chosen as data e.g.`smith_obs_vel_measures-comp_ase-istlive-cloud.h5`, this file will correspond to the command:
 ~~~
 (fice_tool) $ python generate_vel_files.py -composite 'measures' -add_cloud_data -add_extra_data_to_cloud
 ~~~
