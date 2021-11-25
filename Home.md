@@ -30,7 +30,7 @@ Repository structure:
 - `scripts`: Python and bash scripts to run each data processing stage.
    - `prepro_stages`: Python scripts to generate the input data for the model runs cropped to the study region.
    - `run_stages`: Bash scritps and `.toml` configuration files for each run stage of fenics_ice.
-
+   - `plot_stages`: An alternative to Paraview to visualize the model input/output data with matplotlib (needs improvement).
 - `config.init`: Configuration file for paths to input and output data.
 - `setpaths.sh`: Global paths to repository and repository directories.
 

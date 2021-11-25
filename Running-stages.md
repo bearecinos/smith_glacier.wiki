@@ -7,12 +7,13 @@ Files needed for the inversion can be found under `~/smith_glacier/scripts/run_s
 
 - [`smith.toml`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/run_stages/run_inversion/smith.toml): `fenics_ice` configuration file for the inversion run.
 
-> Question? maybe you know a good way around this but I always have to put my global path in the .toml file for [input and output directories](https://github.com/bearecinos/smith_glacier/blob/main/scripts/run_stages/run_inversion/smith.toml#L5-L6) is there a way around this?
-
 ~~~
 (fice_tool) $ cd $RUN_CONFIG_DIR/run_inversion
 (fice_tool) $ nohup bash run_inv.sh | tee log_smith_demo_run.txt & disown
 ~~~
+
+> **Note**: To use cloud point data for the optimisation of the cost function add `use_cloud_point_velocities = true` to the `smith.toml` configuration file under the section ``[inversion]`` and make sure you are pointing to the right velocity file under ``[obs]``.
+ 
 
 The `log_smith_demo_run.txt` will store the logging of the run and the output will be stored under `$OUTPUT_DIR/03_run_inv/`
 
