@@ -30,12 +30,19 @@ Configuration files
 -------------------
 
 - [`setpaths.sh`](https://github.com/bearecinos/smith_glacier/blob/main/setpaths.sh)
-    This file was created just to make the navigation around the repository a bit easier and helps to simplify shell routines avoiding large string of paths.
+    This file was created just to make the navigation around the repository a bit easier and helps to simplify shell routines avoiding large string of paths. `setpaths.sh` it also makes sures that a copy of `config.ini` is written on your home directory **only once!**, as you will have to also modify this to match your own paths. Make sure you configure `setpaths.sh` correctly and then run:
 
+~~~
+(fice_tool) $ cd smith_glacier
+(fice_tool) $ source setpaths.sh
+~~~
+
+A copy of the original `config.ini` file should appear in your home directory and **it's this copy** the one to modify, as stated in the next bullet point. 
+
+> **Note**: Don't worry you only need to modify `config.ini` **once** and you can still run `source setpaths.sh` multiple times and `config.ini` won't be modified! 
 
 - [`config.ini`](https://github.com/bearecinos/smith_glacier/blob/main/config.ini)
-    This file contains all paths to the `input_data` and `output` directories, filenames, MMGTool, etc, basically all necessary data to run the python scripts under `~/smith_glacier/scripts/prepro_stages`.
-
+    This file contains all paths to the main repo directory, `input_data` and `output` directories, filenames, MMGTool, etc, basically all necessary data to run the python scripts under `~/smith_glacier/scripts/prepro_stages`. Your should make sure you change this file according to your own directory set up. **Make sure you modify your home directory copy, not the file inside the `smith_glacier` repository.**
 
 - `smith.toml`
     This is `fenics_ice` model configuration file and would change depending on the model experiment and the running stage of the workflow. (e.g. inversion, eigendecomposition). For each running stage or experiment we would have a different model configuration. 
