@@ -37,12 +37,10 @@ Configuration files
 (fice_tool) $ source setpaths.sh
 ~~~
 
-A copy of the original `config.ini` file should appear in your home directory and **it's this copy** the one to modify, as stated in the next bullet point. 
-
-> **Note**: Don't worry you only need to modify `config.ini` **once** and you can still run `source setpaths.sh` multiple times and `config.ini` won't be modified! 
-
 - [`config.ini`](https://github.com/bearecinos/smith_glacier/blob/main/config.ini)
-    This file contains all paths to the main repo directory, `input_data` and `output` directories, filenames, MMGTool, etc, basically all necessary data to run the python scripts under `~/smith_glacier/scripts/prepro_stages`. Your should make sure you change this file according to your own directory set up. **Make sure you modify your home directory copy, not the file inside the `smith_glacier` repository.**
+    This file contains all paths to the main repo directory, `input_data` and `output` directories, filenames, MMGTool, etc. Basically all necessary data to run the python scripts under `~/smith_glacier/scripts/prepro_stages`. Your should make sure you change this file according to your own directory set up. 
+
+> **Make sure you modify a copy of the file, not the file inside the `smith_glacier` repository**. This in the case you would like to contribute to the smith glacier repo, this will avoid conflicts when merging new code. **Any** version of the `config.ini` **file can be pass to the pre-processing scripts or plotting routines**, so you only need to modify this file once. 
 
 - `smith.toml`
     This is `fenics_ice` model configuration file and would change depending on the model experiment and the running stage of the workflow. (e.g. inversion, eigendecomposition). For each running stage or experiment we would have a different model configuration. 

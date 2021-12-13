@@ -15,5 +15,8 @@ Files needed for the inversion can be found under `~/smith_glacier/scripts/run_s
 > **Note**: To use cloud point data for the optimisation of the cost function add `use_cloud_point_velocities = true` to the `smith.toml` configuration file under the section ``[inversion]`` and make sure you are pointing to the right velocity file under ``[obs]``.
  
 
-The `log_smith_demo_run.txt` will store the logging of the run and the output will be stored under `$OUTPUT_DIR/03_run_inv/`
+The `log_smith_demo_run.txt` stores the logging of the run (in the same folder of the scripts) and the output will be stored under `$OUTPUT_DIR/03_run_inv/`
+
+Run *l-curve* experiments
+-------------------------
 
