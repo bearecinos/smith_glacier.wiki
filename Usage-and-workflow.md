@@ -57,7 +57,7 @@ Workflow
 - [Preprocessing stages](Preprocessing-stages): needed before running `fenics_ice`
   1. [Mesh generation](https://github.com/bearecinos/smith_glacier/wiki/Preprocessing-stages#mesh-generation)
   2. [Gridded data](https://github.com/bearecinos/smith_glacier/wiki/Preprocessing-stages#gridded-datasets)
-  3. [Configuration files generator for l-curve experiments](https://github.com/bearecinos/smith_glacier/wiki/Preprocessing-stages#configuration-tomls-files-generator)
+  3. [Configuration files generator for l-curve experiments](https://github.com/bearecinos/smith_glacier/wiki/Preprocessing-stages#configuration-tomls-files-generator-for-l-curve-experiments)
 
 - [Running stages](Running-stages)
   1. [Run inversion](https://github.com/bearecinos/smith_glacier/wiki/Running-stages#run-inversion)
