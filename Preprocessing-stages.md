@@ -125,7 +125,7 @@ if extra data:
 
 
 Configuration (toml's) files generator
--------------------------------------
+--------------------------------------
 
 The inverse model of `fenics_ice` uses [**L-BFGS**](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.fmin_l_bfgs_b.html#scipy.optimize.fmin_l_bfgs_b) to minimize the cost function (*J<sup>c</sup><sub>mis</sub>*) of the model-observations misfit. Parameters for L-BFGS include but not limited to:
 
@@ -167,6 +167,6 @@ smith_template_dbg_1e-07.toml
 sweep_delta_beta_gnd.sh
 ~~~
 
-Additional a new output directory is generated under $OUTPUT_DIR where the inversion output for each toml will get save: `~/smith_glacier/output/04_run_inv_lcurves/delta_beta_gnd`
+Additional a new output directory will be generated under $OUTPUT_DIR where the inversion output for each toml will get stored: `~/smith_glacier/output/04_run_inv_lcurves/delta_beta_gnd`
 
-To understand how to run `sweep_delta_beta_gnd.sh` please check out the documentation for the [Running stages](Running-stages) of the model.
+To understand how to run `sweep_delta_beta_gnd.sh` please check the [Running stages](Running-stages) docs.
