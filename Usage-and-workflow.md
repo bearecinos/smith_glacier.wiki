@@ -30,7 +30,7 @@ Configuration files
 -------------------
 
 - [`setpaths.sh`](https://github.com/bearecinos/smith_glacier/blob/main/setpaths.sh)
-    This file was created just to make the navigation around the repository a bit easier and helps to simplify shell routines avoiding large string of paths. `setpaths.sh` it also makes sures that a copy of `config.ini` is written on your home directory **only once!**, as you will have to also modify this to match your own paths. Make sure you configure `setpaths.sh` correctly and then run:
+    This file was created just to make the navigation around the repository a bit easier and helps to simplify shell routines avoiding large string of paths. Make sure you configure `setpaths.sh` correctly and then run:
 
 ~~~
 (fice_tool) $ cd smith_glacier
