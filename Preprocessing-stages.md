@@ -124,8 +124,8 @@ if extra data:
 `u_cloud, u_cloud_std, v_cloud, v_cloud_std, x_cloud, y_cloud`
 
 
-Configuration (toml's) files generator
---------------------------------------
+Configuration (toml's) files generator for *l-curve* experiments
+----------------------------------------------------------------
 
 The inverse model of `fenics_ice` uses [**L-BFGS**](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.fmin_l_bfgs_b.html#scipy.optimize.fmin_l_bfgs_b) to minimize the cost function (*J<sup>c</sup><sub>mis</sub>*) of the model-observations misfit. Parameters for L-BFGS include but not limited to:
 
