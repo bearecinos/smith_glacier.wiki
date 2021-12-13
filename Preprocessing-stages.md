@@ -142,17 +142,17 @@ Additionally, the cost function in `fenics_ice` contain several regularisation t
 - `delta-beta`
 - `delta-beta-gnd`
 
-To conduct sensitivity experiments on these parameters we need to generate different model configurations (`.tomls`) and different directories to store the inversion output from parameter and parameter values. 
+To conduct sensitivity experiments on these parameters we need to generate different model configurations (`.tomls`) and different directories to store the inversion output from each parameter and each parameter values. 
 
-The script [`param_sweep.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/03_generate_l_curves_input/param_sweep.py) and the `smith.toml` template found under [`/smith_glacier/scripts/prepro_stages/03_generate_l_curves_input`](https://github.com/bearecinos/smith_glacier/tree/main/scripts/prepro_stages/03_generate_l_curves_input) can generate different `.tomls`, bash script routines and working directories for each of the above parameters and for any range of parameter values.
+The script [`param_sweep.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/03_generate_l_curves_input/param_sweep.py) and the `smith.toml` template found under [`/smith_glacier/scripts/prepro_stages/03_generate_l_curves_input`](https://github.com/bearecinos/smith_glacier/tree/main/scripts/prepro_stages/03_generate_l_curves_input) can generate different `.tomls`, different bash scripts and create new working directories; for each of the above parameters and for any range of parameter values.
 
-This an example of how to use `param_sweep.py` to generate different `.tomls` for different values of `delta_beta_gnd` (abbreviation: `dbg`) from the smith.toml template: 
+The code below it's an example of how to use `param_sweep.py` to generate different `.tomls` for different values of `delta_beta_gnd` (abbreviation: `dbg`) by starting from the smith.toml template: 
 
 ~~~
 (fice_tool) $ python param_sweep.py -conf '~/full_path_to/config.ini' -name_toml_template 'smith_template.toml' -target_param 'delta_beta_gnd' -name_sweep 'dbg' -min 1e-07 -max 1e01
 ~~~
 
-This routine will output all toml files and bash script to `~/smith_glacier/scripts/run_stages/run_lcurves`. It will generate all `.tomls` needed for each parameter value between the range specified (-min, -max, this range is inclusive). In this example the folder is called `tomls_delta_beta_gnd` containing the following:
+`param_sweep.py` will store the output under `~/smith_glacier/scripts/run_stages/run_lcurves`. It will generate all `.tomls` needed for each parameter value between the range specified (-min, -max, inclusive). For this example the folder is called `tomls_delta_beta_gnd` containing the following:
 
 ~~~
 smith_template_dbg_1e+00.toml
@@ -167,6 +167,6 @@ smith_template_dbg_1e-07.toml
 sweep_delta_beta_gnd.sh
 ~~~
 
-Additional a new output directory will be generated under $OUTPUT_DIR where the inversion output for each toml will get stored: `~/smith_glacier/output/04_run_inv_lcurves/delta_beta_gnd`
+Additionally, a new output directory its generated under $OUTPUT_DIR where the inversion output for each `.toml` will get stored: `~/smith_glacier/output/04_run_inv_lcurves/delta_beta_gnd`
 
 To understand how to run `sweep_delta_beta_gnd.sh` please check the [Running stages](Running-stages) docs.
