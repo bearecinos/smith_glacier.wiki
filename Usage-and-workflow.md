@@ -38,9 +38,9 @@ Configuration files
 ~~~
 
 - [`config.ini`](https://github.com/bearecinos/smith_glacier/blob/main/config.ini)
-    This file contains all paths to the main repo directory, `input_data` and `output` directories, filenames, MMGTool, etc. Basically all necessary data to run the python scripts under `~/smith_glacier/scripts/prepro_stages`. Your should make sure you change this file according to your own directory set up. 
+    This file contains all paths to the main repo directory, `input_data` and `output` directories, filenames, MMGTool, etc. Basically all necessary data to run the python scripts under `~/smith_glacier/scripts/prepro_stages`. Make sure you change this file according to your own directory set up, especially the [main_path](https://github.com/bearecinos/smith_glacier/blob/main/config.ini#L3) attribute. 
 
-> **Make sure you modify a copy of the file, not the file inside the `smith_glacier` repository**. This in the case you would like to contribute to the smith glacier repo, this will avoid conflicts when merging new code. **Any** version of the `config.ini` **file can be pass to the pre-processing scripts or plotting routines**, so you only need to modify this file once. 
+> **Make sure you modify a copy of the file, not the file inside the `smith_glacier` repository**. This if you would like to contribute to the smith glacier repo, having your own config.ini will avoid conflicts when merging new code. **Any** version of the `config.ini` file can be pass to any pre-processing or plotting routines, so you will only need to modify this file once. 
 
 - `smith.toml`
     This is `fenics_ice` model configuration file and would change depending on the model experiment and the running stage of the workflow. (e.g. inversion, eigendecomposition). For each running stage or experiment we would have a different model configuration. 
