@@ -61,6 +61,6 @@ Workflow
 
 - [Running stages](Running-stages)
   1. [Run inversion](https://github.com/bearecinos/smith_glacier/wiki/Running-stages#run-inversion)
-  2. Run l-curve experiments
+  2. [Run l-curve experiments](https://github.com/bearecinos/smith_glacier/wiki/Running-stages#run-l-curve-experiments)
   3. Run eigendecomposition
   4. 
