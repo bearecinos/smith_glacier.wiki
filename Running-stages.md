@@ -20,4 +20,28 @@ The `log_smith_demo_run.txt` stores the logging of the run (in the same folder o
 Run *l-curve* experiments
 -------------------------
 
-All files needed to run *l-curve* experiments get generated in the pre-processing stage under [`~/prepro_stages/03_generate_l_curves_input`](https://github.com/bearecinos/smith_glacier/tree/main/scripts/prepro_stages/03_generate_l_curves_input), additionally we ...
+All files needed to run the *l-curve* experiments are generated in the pre-processing stage [`../prepro_stages/03_generate_l_curves_input`](https://github.com/bearecinos/smith_glacier/tree/main/scripts/prepro_stages/03_generate_l_curves_input).
+To run a particular experiment go the parameter folder under `../run_stages/run_lcurves/tomls_*parameter`. e.g. for `delta_beta_gnd` we end up with a folder called `tomls_delta_beta_gnd`:
+
+~~~
+$ cd tomls_delta_beta_gnd
+$ ls
+smith_template_dbg_1e+00.toml
+smith_template_dbg_1e-01.toml
+smith_template_dbg_1e+01.toml
+smith_template_dbg_1e-02.toml
+smith_template_dbg_1e-03.toml
+smith_template_dbg_1e-04.toml
+smith_template_dbg_1e-05.toml
+smith_template_dbg_1e-06.toml
+smith_template_dbg_1e-07.toml
+sweep_delta_beta_gnd.sh
+~~~
+
+To run this sensitivity experiment type:
+
+~~~
+(fice_tool) $ nohup bash sweep_delta_beta_gnd.sh & disown
+~~~
+
+The output data will be stored under `../output/04_run_inv_lcurves/delta_beta_gnd`
