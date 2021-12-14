@@ -20,4 +20,4 @@ The `log_smith_demo_run.txt` stores the logging of the run (in the same folder o
 Run *l-curve* experiments
 -------------------------
 
-All files needed to run *l-curve* experiments get generated in the pre-processing stage under [`/smith_glacier/scripts/prepro_stages/03_generate_l_curves_input`](https://github.com/bearecinos/smith_glacier/tree/main/scripts/prepro_stages/03_generate_l_curves_input)
+All files needed to run *l-curve* experiments get generated in the pre-processing stage under [`~/prepro_stages/03_generate_l_curves_input`](https://github.com/bearecinos/smith_glacier/tree/main/scripts/prepro_stages/03_generate_l_curves_input), additionally we ...

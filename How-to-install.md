@@ -2,7 +2,7 @@
 The code in this repository consist on a mix of Python and shell scripts,
 but it requires key dependencies which can be installed following the steps describe in this documentation.
 
-All the required packages should work on any linux-based system. The code has been tested in **Python 3.8**.
+All the required packages should work on any Linux-based system. The code has been tested in **Python 3.8**.
 
 Prerequisites
 -------------
