@@ -62,19 +62,18 @@ Additionally, the script will create a new output directory under $OUTPUT_DIR wh
 
 To understand how to run `sweep_delta_beta_gnd.sh` please check the [Running experiments - lcurves](Running-experiments#run-l-curve-experiments) documentation.
 
-
 param_sweep_cov.py usage
 ------------------------
 
 This routine works in the same way as the script described above, but modifies the model priors according to a range of **auto-covariance** or a range of auto-covariace **length scale** and uses the `smith_cov.toml` as the template.  
 
-The auto-covariance is given by :math:C_{0} and the following formula:
+The auto-covariance is given by _C<sub>0</sub>_ and the following formula:
 
-:math: C_{0} = \frac{1}{(4 \pi\gamma\delta)}
+_C<sub>0</sub>_ = 1 / (4 &pi; &gamma; &delta;)
 
-:math: C_{0} has a characteristic length scale of:
+_C<sub>0</sub>_ has a characteristic length scale of:
 
-L = \sqrt{\frac{\gamma}{\delta}}
+L = &Sqrt;(&gamma;/&delta;)
 
 The script [param_sweep_cov.py](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/03_generate_l_curves_input/param_sweep_cov.py) require different passing arguments:
 
@@ -82,8 +81,8 @@ The script [param_sweep_cov.py](https://github.com/bearecinos/smith_glacier/blob
 - `-name_toml_template`: the toml template `smith_template_cov.toml`
 - `-target_param`: the parameter to be swept (e.g. 'beta' or 'alpha')
 - `-name_sweep`: acronym to identify this sweep in run_lcurves_inv folder (e.g. 'bl' for beta keeping the covariance constant and varying the length scale)
-- `-cov`: middle value for covariance sweep range (e.g for beta 2520.0) if we keep the covariance constant :math:C_{0} is kept at this value.
-- `-len`: middle value for length scale sweep range (e.g. for beta 560.0) if we keep the length scale constant :math:L is kept at this value.
+- `-cov`: middle value for covariance sweep range (e.g for beta 2520.0) if we keep the covariance constant _C<sub>0</sub>_ is kept at this value.
+- `-len`: middle value for length scale sweep range (e.g. for beta 560.0) if we keep the length scale constant _L_ is kept at this value.
 - `-len_constant`: if added to the command line we keep the length scale constant and vary the auto-covariance.
 
 For example if we want to conduct a sensitivity experiment in beta priors by keeping the auto-covariance constant and varying the length scale we should run the command:
