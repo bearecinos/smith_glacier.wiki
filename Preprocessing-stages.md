@@ -56,10 +56,13 @@ smith_variable_ocean_ff000000.vtu
 ~~~
 
 
-Gridded Datasets
-----------------
+Gridded Datasets and velocity files generation
+----------------------------------------------
 
-There are three scripts in [`/smith_glacier/scripts/prepro_stages/02_gridded_data`](https://github.com/bearecinos/smith_glacier/tree/main/scripts/prepro_stages/02_gridded_data) and they can be run in any order:
+There are several scripts in [`/smith_glacier/scripts/prepro_stages/02_gridded_data`](https://github.com/bearecinos/smith_glacier/tree/main/scripts/prepro_stages/02_gridded_data) and they can be run in any order, all the routines below will output data to the following directory: `$OUTPUT_DIR/02_gridded_data`.
+
+Generate input data from BedMachine
+-----------------------------------
 
 - [`bedsurf_smith_bedmachine.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/02_gridded_data/bedsurf_smith_bedmachine.py): generates **bed, surface and thick** estimates in the Smith Glacier study domain from BedMachine data. A filter can be also applied to the bed topography (`default=0.0`)
 
@@ -68,59 +71,27 @@ There are three scripts in [`/smith_glacier/scripts/prepro_stages/02_gridded_dat
 (fice_tool) $ python bedsurf_smith_bedmachine.py -conf '/full_path_to/config.ini' -sigma 0.0
 ~~~
 
+Beta first guess from F. Pattyn method
+--------------------------------------
+
 - [`b_bar_calculation.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/02_gridded_data/b_bar_calculation.py): this script will take the Temperature and Elevation data from [Frank Pattyn, 2010](http://homepages.ulb.ac.be/~fpattyn/papers/Pattyn2010_EPSL.pdf) and compute a first guess for beta, and it also generates a gridded constant Surface Mass Balance for the Smith glacier domain. 
 
 ~~~
 (fice_tool) $ python b_bar_calculation.py -conf '/full_path_to/config.ini'
 ~~~
 
-- [`generate_vel_files.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/02_gridded_data/generate_vel_files.py):
-This will generate a `.h5` file with velocity data for Smith Glacier study domain. The output file generated can have different types of velocities (more information below).
+[Velocity input data]()
+-----------------------
 
-**All the above routines will output to `$OUTPUT_DIR/02_gridded_data`**
+There are several ways of generate the velocity input data:
 
-`generate_vel_files.py` usage
------------------------------
-
-**By default** this script generates a gridded data set with composite velocities (mean 1995-2016) taken from MEaSUREs Antarctica v2.0.
-~~~
-(fice_tool) $ python generate_vel_files.py -conf '/full_path_to/config.ini'
-~~~
-
-The user can choose which product to use for the composite velocities (`'measures'` or `'itslive'`):
- 
-~~~
-(fice_tool) $ python generate_vel_files.py -conf '/full_path_to/config.ini' -composite 'itslive'
-~~~
-
-Additionally, cloud point velocities and their uncertainty with no invalid data (no nan's) can also be added for a specific year in the ASE-Time series of Ice velocity (2010), this data is use only for the inversion.
-
-~~~
-(fice_tool) $ python generate_vel_files.py -conf '/full_path_to/config.ini' -composite 'itslive' -add_cloud_data
-~~~
-
-Additionally, extra velocity points from ITSlive 2011 can be added to the ASE 2010 velocities to improve the coverage of the could point data.
-
-~~~
-(fice_tool) $ python generate_vel_files.py -conf '/full_path_to/config.ini' -composite 'itslive' -add_cloud_data -add_extra_data_to_cloud
-~~~
- 
-The code generates a `.h5` file, with the corresponding **velocity file suffix**, depending on what has been chosen e.g.`smith_obs_vel_measures-comp_ase-istlive-cloud.h5`, this file will correspond to the command:
-~~~
-(fice_tool) $ python generate_vel_files.py -conf '/full_path_to/config.ini' -composite 'measures' -add_cloud_data -add_extra_data_to_cloud
-~~~
-
-And will contain MEaSUREs data for composite velocities and a combination of ASE/ITSlive velocities for cloud point data, with the following variables stored as tuples (values, ) and containing no `np.nan`'s. By default, the code outputs only:
-
-`u_obs, u_std, v_obs, v_std, x, y, mask_vel`  
-
-if we add to the python command`-add_cloud_data` and `-add_extra_data_to_cloud` the file will contain the extra variables:
-
-`u_cloud, u_cloud_std, v_cloud, v_cloud_std, x_cloud, y_cloud`
+1. Generation of velocity data using the **complete data array**. [`generate_vel_files.py` usage]().
+2. Generation of velocity data by **subsampling the data array**: [`generate_subsampling_vel_files.py` usage]()
+3. Generation of velocity data by **subsampling the data array and adjusting STDVX and STDVY** with absolute velocity differences between MEaSUREs minus ITSLive data products. Only available for the ITSLive data product. [`generate_itslive_std_adjusted.py` usage]()
 
 
-Configuration files (toml's) generator for *l-curve* experiments
-----------------------------------------------------------------
+[Configuration files (toml's) generator for *l-curve* experiments]()
+--------------------------------------------------------------------
 
 The inverse model of `fenics_ice` uses [**L-BFGS**](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.fmin_l_bfgs_b.html#scipy.optimize.fmin_l_bfgs_b) to minimize the cost function (*J<sup>c</sup><sub>mis</sub>*) of the model-observations misfit. Parameters for L-BFGS include but not limited to:
 
@@ -129,7 +100,7 @@ The inverse model of `fenics_ice` uses [**L-BFGS**](https://docs.scipy.org/doc/s
 - `gtol`: Stop criterion; decrease in dJ (default: 1e-12)
 - `delta_lbfgs`: initial theta scaling (off by default)
 
-Additionally, the cost function in `fenics_ice` contain several regularisation terms which can be determined via *l-curve* analysis: 
+Additionally, the cost function in `fenics_ice` contain several regularisation terms which can be determined via *l-curve* analysis, we call priors to the following parameters: 
 
 - `gamma-alpha`
 - `gamma-beta`
@@ -137,31 +108,9 @@ Additionally, the cost function in `fenics_ice` contain several regularisation t
 - `delta-beta`
 - `delta-beta-gnd`
 
-To conduct sensitivity experiments on these parameters we need to generate different model configurations (`.tomls`) and different directories to store the inversion output from each parameter and each parameter values. 
+To conduct sensitivity experiments on these parameters we need to generate different model configurations (`.tomls`) and different directories to store the inversion output from each prior. 
 
-The script [`param_sweep.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/03_generate_l_curves_input/param_sweep.py) and the `smith.toml` template found under [`/smith_glacier/scripts/prepro_stages/03_generate_l_curves_input`](https://github.com/bearecinos/smith_glacier/tree/main/scripts/prepro_stages/03_generate_l_curves_input) can generate different `.tomls`, different bash scripts and create new working directories; for each of the above parameters and for any range of parameter values.
+There are two ways to generate *l-curves* for the different priors:
 
-The code below it's an example of how to use `param_sweep.py` to generate different `.tomls` for different values of `delta_beta_gnd` (abbreviation: `dbg`), starting from the `smith.toml` template: 
-
-~~~
-(fice_tool) $ python param_sweep.py -conf '~/full_path_to/config.ini' -name_toml_template 'smith_template.toml' -target_param 'delta_beta_gnd' -name_sweep 'dbg' -min 1e-07 -max 1e01
-~~~
-
-`param_sweep.py` will output to `../scripts/run_stages/run_lcurves`. It will generate all `.tomls` needed for each parameter value run, between the range specified (-min, -max, inclusive). For this example the folder is called `tomls_delta_beta_gnd` and contains the following:
-
-~~~
-smith_template_dbg_1e+00.toml
-smith_template_dbg_1e-01.toml
-smith_template_dbg_1e+01.toml
-smith_template_dbg_1e-02.toml
-smith_template_dbg_1e-03.toml
-smith_template_dbg_1e-04.toml
-smith_template_dbg_1e-05.toml
-smith_template_dbg_1e-06.toml
-smith_template_dbg_1e-07.toml
-sweep_delta_beta_gnd.sh
-~~~
-
-Additionally, the script creates a new output directory under $OUTPUT_DIR where the inversion output for each `.toml` run will get stored: `~/smith_glacier/output/04_run_inv_lcurves/delta_beta_gnd`
-
-To understand how to run `sweep_delta_beta_gnd.sh` please check the [Running stages](Running-stages) docs.
+1. *l-curves* by varying `gamma`'s and `delta`'s over a specific range using [param_sweep.py usage]().
+2. *l-curves* by varying the covariance (`C_0`) and length scales (`L`) over a specific range using [param_sweep_cov.py usage]().

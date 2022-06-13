@@ -74,7 +74,7 @@ You should be able to see the help of this particular tool. Check the [configura
 Dependencies outside of `fenics_ice` environment
 ----------------------------------------------
 
-If you don't want to modify your existent `fenics_ice` environment, you should just clone it and add the dependencies listed below, either by using [conda](https://docs.conda.io/projects/conda/en/latest/index.html) or [pip](https://docs.python.org/3/installing/).
+If you don't want to modify your existent `fenics_ice` environment, you can clone it and just add the new dependencies listed below, either by using [conda](https://docs.conda.io/projects/conda/en/latest/index.html) or [pip](https://docs.python.org/3/installing/).
 
 To clone the environment simply do: 
  
@@ -82,19 +82,19 @@ To clone the environment simply do:
 conda create --name fice_tools --clone fenics_ice
 ~~~
 
-> **Note:** cloning the environment is not necessary, but I just like having environments for different projects, it keeps the tools organise.
+> **Note:** cloning the environment is not necessary, is just if you want to keep the environments separate.
 
 ~~~
-(fice_tools)$ pip install affine configobj gmsh shapely xarray rasterio pyproj joblib
+(fice_tools)$ pip install affine configobj gmsh shapely xarray rasterio pyproj joblib toml-cli
 ~~~
 
 or 
 
 ~~~
-(fice_tools)$ conda install c conda-forge affine configobj gmsh shapely xarray rasterio
+(fice_tools)$ conda install c conda-forge affine configobj gmsh shapely xarray rasterio toml-cli
 ~~~
 
-- Install [salem](https://github.com/fmaussion/salem) library useful for plotting maps and dealing with coordinates. Here we use it to read in `.tiff` ITSLive velocity files into `xarray.Dataset`'s.
+- Install [salem](https://github.com/fmaussion/salem) library useful for plotting maps and dealing with coordinates. Here we use it to read in `.tiff` ITSLive velocity files into `xarray.Dataset`'s and to add lat and lon contours to the figures.
 
 ~~~
 (fice_tools)$ pip install git+https://github.com/fmaussion/salem.git
