@@ -45,7 +45,7 @@ The code below it's an example of how to use `param_sweep.py` to generate differ
 
 ~~~
 cd /smith_glacier/scripts/run_experiments/run_lcurves/tomls_delta_beta_gnd
-(smith_glacier/scripts/run_experiments/run_lcurves/tomls_delta_beta_gnd) ls -latr
+[ tomls_delta_beta_gnd]$ ls -latr
 smith_template_dbg_1e+00.toml
 smith_template_dbg_1e-01.toml
 smith_template_dbg_1e+01.toml
@@ -98,4 +98,26 @@ And if we want to conduct a sensitivity experiment in beta priors by keeping the
 python param_sweep_cov.py -conf '~/full_path_to/config.ini' -name_toml_template 'smith_template_cov.toml' -target_param 'beta' -name_sweep 'bc' -cov 2520.0 -len 560.0 -len_constant
 ~~~
 
-For more information on the selection values for the auto-covariance and length scale of beta and alpha you can read our notebook on prior's selection: [l_curve_choosing_points.ipynb](https://github.com/bearecinos/smith_notebooks/blob/main/notebooks/l_curves/l_curve_choosing_points.ipynb)
+> For more information on the selection values for the auto-covariance and length scale of beta/alpha you can read our notebook on prior's selection: [l_curve_choosing_points.ipynb](https://github.com/bearecinos/smith_notebooks/blob/main/notebooks/l_curves/l_curve_choosing_points.ipynb)
+
+`param_sweep_cov.py` will output `.toml` files and a bash script to a working directory located under `../scripts/run_experiments/run_lcurves` and with the name of the variable that we are varying. 
+
+In the case of keeping the covariance constant and varying the length scale for beta a new folder call: `tomls_beta_bl` will be generated under `../scripts/run_experiments/run_lcurves`. In side this directory we will have a series of `.toml`'s corresponding to the covariance and length scale value used to generate `gamma_beta`, `delta_beta` and `delta_beta_gnd`.
+
+~~~
+cd /smith_glacier/scripts/run_experiments/run_lcurves/tomls_beta_bl
+[ tomls_beta_bl]$ ls -latr
+smith_template_cov_bl_3e-01.toml
+smith_template_cov_bl_1e-01.toml
+smith_template_cov_bl_9e+00.toml
+smith_template_cov_bl_3e+00.toml
+smith_template_cov_bl_1e+00.toml
+smith_template_cov_bl_8e+01.toml
+smith_template_cov_bl_3e+01.toml
+sweep_beta_bl.sh
+~~~
+
+Additionally, the script will create a new output directory under $OUTPUT_DIR where the workflow output for each `.toml` run will get stored: `~/smith_glacier/output/04_run_inv_lcurves_cov/`
+
+To understand how to run `sweep_beta_bl.sh` please check the [Running experiments - lcurves](Running-experiments#run-l-curve-covariance-experiments) documentation.
+
