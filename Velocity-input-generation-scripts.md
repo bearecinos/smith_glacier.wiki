@@ -5,7 +5,7 @@ There are several ways of generate the velocity input data:
 
 1. Generation of velocity data using the **complete data array**. [`generate_vel_files.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/02_gridded_data/generate_vel_files.py)
 2. Generation of velocity data by **subsampling the data array**: [`generate_subsampling_vel_files.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/02_gridded_data/generate_subsampling_vel_files.py)
-3. Generation of velocity data by **subsampling the data array and adjusting STDVX and STDVY** with absolute velocity differences between MEaSUREs minus ITSLive data products. Only available for the ITSLive data product. [`generate_itslive_std_adjusted.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/02_gridded_data/generate_itslive_std_adjusted.py)
+3. Generation of velocity data by **subsampling the data array and adjusting STDVX and STDVY** with absolute velocity differences between MEaSUREs minus ITSLive. Only available for the ITSLive data product, and it is also possible to output the **complete data set**. [`generate_itslive_std_adjusted.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/02_gridded_data/generate_itslive_std_adjusted.py)
 
 `generate_vel_files.py` usage 
 -----------------------------

@@ -23,21 +23,29 @@ There are two ways to generate *l-curves* for the different priors:
 1. *l-curves* by varying `gamma`'s and `delta`'s over a specific range using [param_sweep.py usage](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/03_generate_l_curves_input/param_sweep.py).
 2. *l-curves* by varying the covariance (`C_0`) and length scales (`L`) over a specific range using [param_sweep_cov.py usage](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/03_generate_l_curves_input/param_sweep_cov.py).
 
+Both scripts require toml templates tha can be found under [`/smith_glacier/scripts/prepro_stages/03_generate_l_curves_input`](https://github.com/bearecinos/smith_glacier/tree/main/scripts/prepro_stages/03_generate_l_curves_input)
+
+> **Important**: Before running any of the scripts make sure you have the correct input and output directory in the toml templates, you can asure this by running the command: 
+> 
+> ``source setpaths_in_template_toml.sh``
+
 
 param_sweep.py usage
 --------------------
 
-The script [`param_sweep.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/03_generate_l_curves_input/param_sweep.py) and the `smith.toml` template found under [`/smith_glacier/scripts/prepro_stages/03_generate_l_curves_input`](https://github.com/bearecinos/smith_glacier/tree/main/scripts/prepro_stages/03_generate_l_curves_input) can generate different `.tomls`, different bash scripts and create new working directories; for each of the above parameters and for any range of parameter values.
+The script [`param_sweep.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/03_generate_l_curves_input/param_sweep.py) and the `smith.toml` template found under [`/smith_glacier/scripts/prepro_stages/03_generate_l_curves_input`](https://github.com/bearecinos/smith_glacier/tree/main/scripts/prepro_stages/03_generate_l_curves_input) will generate different `.toml`'s, different bash scripts and create new working directories under [`smith_glacier/scripts/run_experiments/run_lcurves/`](https://github.com/bearecinos/smith_glacier/tree/main/scripts/run_experiments/run_lcurves) for each of the prior parameters and for any range of parameter values.
 
-The code below it's an example of how to use `param_sweep.py` to generate different `.tomls` for different values of `delta_beta_gnd` (abbreviation: `dbg`), starting from the `smith.toml` template: 
+The code below it's an example of how to use `param_sweep.py` to generate different `.toml`'s for different values of `delta_beta_gnd` (abbreviation: `dbg`), using the `smith.toml` file as template: 
 
 ~~~
 (fice_tool) $ python param_sweep.py -conf '~/full_path_to/config.ini' -name_toml_template 'smith_template.toml' -target_param 'delta_beta_gnd' -name_sweep 'dbg' -min 1e-07 -max 1e01
 ~~~
 
-`param_sweep.py` will output to `../scripts/run_experiments/run_lcurves`. It will generate all `.tomls` needed for each parameter value run, between the range specified (-min, -max, inclusive). For this example the folder is called `tomls_delta_beta_gnd` and contains the following:
+`param_sweep.py` will output `.toml` files and a bash script to a working directory located under `../scripts/run_experiments/run_lcurves` and with the name of the variable that we are varying, in this case: `tomls_delta_beta_gnd`. In side this directory, the script will generate a `.toml` for each parameter value of `delta_beta_gnd` in a given range (`-min` 1e-07 `-max` 1e01) and the corresponding bash script to run the inversion stage for each toml.
 
 ~~~
+cd /smith_glacier/scripts/run_experiments/run_lcurves/tomls_delta_beta_gnd
+(smith_glacier/scripts/run_experiments/run_lcurves/tomls_delta_beta_gnd) ls -latr
 smith_template_dbg_1e+00.toml
 smith_template_dbg_1e-01.toml
 smith_template_dbg_1e+01.toml
@@ -50,10 +58,44 @@ smith_template_dbg_1e-07.toml
 sweep_delta_beta_gnd.sh
 ~~~
 
-Additionally, the script creates a new output directory under $OUTPUT_DIR where the inversion output for each `.toml` run will get stored: `~/smith_glacier/output/04_run_inv_lcurves/delta_beta_gnd`
+Additionally, the script will create a new output directory under $OUTPUT_DIR where the workflow output for each `.toml` run will get stored: `~/smith_glacier/output/04_run_inv_lcurves/`
 
-To understand how to run `sweep_delta_beta_gnd.sh` please check the [Running experiments](Running-experiments) docs.
+To understand how to run `sweep_delta_beta_gnd.sh` please check the [Running experiments - lcurves](Running-experiments#run-l-curve-experiments) documentation.
 
 
 param_sweep_cov.py usage
 ------------------------
+
+This routine works in the same way as the script described above, but modifies the model priors according to a range of **auto-covariance** or a range of auto-covariace **length scale** and uses the `smith_cov.toml` as the template.  
+
+The auto-covariance is given by :math:C_{0} and the following formula:
+
+:math: C_{0} = \frac{1}{(4 \pi\gamma\delta)}
+
+:math: C_{0} has a characteristic length scale of:
+
+L = \sqrt{\frac{\gamma}{\delta}}
+
+The script [param_sweep_cov.py](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/03_generate_l_curves_input/param_sweep_cov.py) require different passing arguments:
+
+- `-conf`: the repository config.ini file path `'~/full_path_to/config.ini'`
+- `-name_toml_template`: the toml template `smith_template_cov.toml`
+- `-target_param`: the parameter to be swept (e.g. 'beta' or 'alpha')
+- `-name_sweep`: acronym to identify this sweep in run_lcurves_inv folder (e.g. 'bl' for beta keeping the covariance constant and varying the length scale)
+- `-cov`: middle value for covariance sweep range (e.g for beta 2520.0) if we keep the covariance constant :math:C_{0} is kept at this value.
+- `-len`: middle value for length scale sweep range (e.g. for beta 560.0) if we keep the length scale constant :math:L is kept at this value.
+- `-len_constant`: if added to the command line we keep the length scale constant and vary the auto-covariance.
+
+For example if we want to conduct a sensitivity experiment in beta priors by keeping the auto-covariance constant and varying the length scale we should run the command:
+
+~~~
+python param_sweep_cov.py -conf '~/full_path_to/config.ini' -name_toml_template 'smith_template_cov.toml' -target_param 'beta' -name_sweep 'bl' -cov 2520.0 -len 560.0
+~~~
+
+And if we want to conduct a sensitivity experiment in beta priors by keeping the length scale and varying the auto-covariance we should run the command:
+
+~~~
+python param_sweep_cov.py -conf '~/full_path_to/config.ini' -name_toml_template 'smith_template_cov.toml' -target_param 'beta' -name_sweep 'bc' -cov 2520.0 -len 560.0 -len_constant
+~~~
+
+For more information on the selection values for the auto-covariance and length scale of beta and alpha you can read our notebook on prior's selection: [l_curve_choosing_points.ipynb](https://github.com/bearecinos/smith_notebooks/blob/main/notebooks/l_curves/l_curve_choosing_points.ipynb)
