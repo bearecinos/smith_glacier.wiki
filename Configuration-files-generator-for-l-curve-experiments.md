@@ -38,7 +38,7 @@ The script [`param_sweep.py`](https://github.com/bearecinos/smith_glacier/blob/m
 The code below it's an example of how to use `param_sweep.py` to generate different `.toml`'s for different values of `delta_beta_gnd` (abbreviation: `dbg`), using the `smith.toml` file as template: 
 
 ~~~
-(fice_tool) $ python param_sweep.py -conf '~/full_path_to/config.ini' -name_toml_template 'smith_template.toml' -target_param 'delta_beta_gnd' -name_sweep 'dbg' -min 1e-07 -max 1e01
+(fice_tools) $ python param_sweep.py -conf '~/full_path_to/config.ini' -name_toml_template 'smith_template.toml' -target_param 'delta_beta_gnd' -name_sweep 'dbg' -min 1e-07 -max 1e01
 ~~~
 
 `param_sweep.py` will output `.toml` files and a bash script to a working directory located under `../scripts/run_experiments/run_lcurves` and with the name of the variable that we are varying, in this case: `tomls_delta_beta_gnd`. In side this directory, the script will generate a `.toml` for each parameter value of `delta_beta_gnd` in a given range (`-min` 1e-07 `-max` 1e01) and the corresponding bash script to run the inversion stage for each toml.

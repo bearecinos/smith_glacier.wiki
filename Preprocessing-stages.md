@@ -2,8 +2,8 @@
 
 ~~~
 (base) $ conda activate fice_tools
-(fice_tool) $ cd smith_glacier
-(fice_tool) $ source setpaths.sh
+(fice_tools) $ cd smith_glacier
+(fice_tools) $ source setpaths.sh
 ~~~
 
 Mesh generation
@@ -29,8 +29,8 @@ It generates then a high resolution mesh or a coarse mesh, where is needed over 
 > Before running the scripts make sure that the [MMGTools installation](How-to-install#mmgtools-installation) works, and that you have indicated in [`config.ini`](https://github.com/bearecinos/smith_glacier/blob/main/config.ini#L4) the **global path in your system** to the binary file `mmg2d_O3`.
 
 ~~~
-(fice_tool) $ cd /smith_glacier/scripts/prepro_stages/01_mesh_generation
-(fice_tool) $ python smith_mesh_metric_mmg.py -conf '/full_path_to/config.ini'
+(fice_tools) $ cd /smith_glacier/scripts/prepro_stages/01_mesh_generation
+(fice_tools) $ python smith_mesh_metric_mmg.py -conf '/full_path_to/config.ini'
 ~~~
 
 Writes output to: `$OUTPUT_DIR/01_mesh/`
@@ -48,8 +48,8 @@ If you modify the name of the mesh file, make sure you also modify this in [`con
 - [`test_mesh.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/01_mesh_generation/test_mesh.py): this script will generate a `.pvd` output to be seen in [Paraview](https://www.paraview.org/download/), requires the output of the code above. 
 
 ~~~
-(fice_tool) $ python test_mesh.py -conf '/full_path_to/config.ini'
-(fice_tool) $ ls $OUTPUT_DIR/01_mesh/
+(fice_tools) $ python test_mesh.py -conf '/full_path_to/config.ini'
+(fice_tools) $ ls $OUTPUT_DIR/01_mesh/
 
 smith_variable_ocean_ff.pvd
 smith_variable_ocean_ff000000.vtu
@@ -67,8 +67,8 @@ Generate input data from BedMachine
 - [`bedsurf_smith_bedmachine.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/02_gridded_data/bedsurf_smith_bedmachine.py): generates **bed, surface and thick** estimates in the Smith Glacier study domain from BedMachine data. A filter can be also applied to the bed topography (`default=0.0`)
 
 ~~~
-(fice_tool) $ cd smith_glacier/scripts/prepro_stages/02_gridded_data
-(fice_tool) $ python bedsurf_smith_bedmachine.py -conf '/full_path_to/config.ini' -sigma 0.0
+(fice_tools) $ cd smith_glacier/scripts/prepro_stages/02_gridded_data
+(fice_tools) $ python bedsurf_smith_bedmachine.py -conf '/full_path_to/config.ini' -sigma 0.0
 ~~~
 
 Beta first guess from F. Pattyn method
@@ -77,7 +77,7 @@ Beta first guess from F. Pattyn method
 - [`b_bar_calculation.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/02_gridded_data/b_bar_calculation.py): this script will take the Temperature and Elevation data from [Frank Pattyn, 2010](http://homepages.ulb.ac.be/~fpattyn/papers/Pattyn2010_EPSL.pdf) and compute a first guess for beta, and it also generates a gridded constant Surface Mass Balance for the Smith glacier domain. 
 
 ~~~
-(fice_tool) $ python b_bar_calculation.py -conf '/full_path_to/config.ini'
+(fice_tools) $ python b_bar_calculation.py -conf '/full_path_to/config.ini'
 ~~~
 
 [Velocity input data](Velocity-input-generation-scripts)

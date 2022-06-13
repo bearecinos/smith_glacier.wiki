@@ -25,19 +25,19 @@ The code generates a .h5 file, with the corresponding velocity file suffix, depe
 
 **By default** this script generates a gridded data set with composite velocities (mean 1995-2016) taken from MEaSUREs Antarctica v2.0.
 ~~~
-(fice_tool) $ python generate_vel_files.py -conf '/full_path_to/config.ini'
+(fice_tools) $ python generate_vel_files.py -conf '/full_path_to/config.ini'
 ~~~
 
 The user can choose which product to use for the composite velocities (`'measures'` or `'itslive'`):
  
 ~~~
-(fice_tool) $ python generate_vel_files.py -conf '/full_path_to/config.ini' -composite 'itslive'
+(fice_tools) $ python generate_vel_files.py -conf '/full_path_to/config.ini' -composite 'itslive'
 ~~~
 
 Additionally, cloud point velocities and their uncertainty with no invalid data (no nan's) and for the same product, can be added by adding the argument `-add_cloud_data`:
 
 ~~~
-(fice_tool) $ python generate_vel_files.py -conf '/full_path_to/config.ini' -composite 'itslive' -add_cloud_data
+(fice_tools) $ python generate_vel_files.py -conf '/full_path_to/config.ini' -composite 'itslive' -add_cloud_data
 ~~~
 
 In this case the output will be a `.h5` file with the name: `smith_obs_vel_itslive-comp_itslive-cloud_error-factor-1E+0`.
@@ -45,7 +45,7 @@ In this case the output will be a `.h5` file with the name: `smith_obs_vel_itsli
 And we can also modify the product error by passing a value to the `-error_factor` argument: 
 
 ~~~
-(fice_tool) $ python generate_vel_files.py -conf '/full_path_to/config.ini' -composite 'itslive' -add_cloud_data -error_factor 100
+(fice_tools) $ python generate_vel_files.py -conf '/full_path_to/config.ini' -composite 'itslive' -add_cloud_data -error_factor 100
 ~~~
 
 In this case the output will be a `.h5` file with the name: `smith_obs_vel_itslive-comp_itslive-cloud_error-factor-1E+2`.
@@ -71,7 +71,7 @@ The code generates two .h5 files, with the corresponding velocity file suffix, d
 For example this command:
 
 ~~~
-(fice_tool) $ python generate_subsampling_vel_files.py -conf '/full_path_to/config.ini' -composite 'itslive' -step 10
+(fice_tools) $ python generate_subsampling_vel_files.py -conf '/full_path_to/config.ini' -composite 'itslive' -step 10
 ~~~
 
 Will generate two files:
@@ -103,7 +103,7 @@ The code generates one or two `.h5` files, with the corresponding velocity file 
 For example this command:
 
 ~~~
-(fice_tool) $ python generate_itslive_std_adjusted.py -conf '/full_path_to/config.ini' -step 10
+(fice_tools) $ python generate_itslive_std_adjusted.py -conf '/full_path_to/config.ini' -step 10
 ~~~
 
 Will generate two files:
@@ -114,7 +114,7 @@ Will generate two files:
 If there is no subsampling:
 
 ~~~
-(fice_tool) $ python generate_itslive_std_adjusted.py -conf '/full_path_to/config.ini' -step 0
+(fice_tools) $ python generate_itslive_std_adjusted.py -conf '/full_path_to/config.ini' -step 0
 ~~~
 
 3. `smith_obs_vel_itslive-comp_std-adjusted-cloud_subsample-none_step-0E+0.h5`
@@ -122,5 +122,5 @@ If there is no subsampling:
 > **Important**: If you are running this script for the first time and have not preformed the interpolation of MEaSUREs to the ITSLive grid you need to specify the command: `-compute_interpolation`. This will take a while ~ 5 min. 
 
 ~~~
-(fice_tool) $ python generate_itslive_std_adjusted.py -conf '/full_path_to/config.ini' -compute_interpolation -step 0
+(fice_tools) $ python generate_itslive_std_adjusted.py -conf '/full_path_to/config.ini' -compute_interpolation -step 0
 ~~~

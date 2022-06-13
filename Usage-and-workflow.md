@@ -42,8 +42,8 @@ Configuration files
     This file was created just to make the navigation around the repository a bit easier and helps to simplify shell routines avoiding large string of paths, also defines the user paths for the toml's working directories. Make sure you configure `setpaths.sh` correctly and run:
 
 ~~~
-(fice_tool) $ cd smith_glacier
-(fice_tool) $ source setpaths.sh
+(fice_tools) $ cd smith_glacier
+(fice_tools) $ source setpaths.sh
 ~~~
 
 - [`config.ini`](https://github.com/bearecinos/smith_glacier/blob/main/config.ini)
