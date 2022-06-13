@@ -80,17 +80,17 @@ Beta first guess from F. Pattyn method
 (fice_tool) $ python b_bar_calculation.py -conf '/full_path_to/config.ini'
 ~~~
 
-[Velocity input data]()
+[Velocity input data](Velocity-input-generation-scripts)
 -----------------------
 
 There are several ways of generate the velocity input data:
 
-1. Generation of velocity data using the **complete data array**. [`generate_vel_files.py` usage](Velocity-input-generation-scripts).
-2. Generation of velocity data by **subsampling the data array**: [`generate_subsampling_vel_files.py` usage](Velocity-input-generation-scripts)
-3. Generation of velocity data by **subsampling the data array and adjusting STDVX and STDVY** with absolute velocity differences between MEaSUREs minus ITSLive data products. Only available for the ITSLive data product. [`generate_itslive_std_adjusted.py` usage](Velocity-input-generation-scripts)
+1. Generation of velocity data using the **complete data array**. [`generate_vel_files.py` usage](Velocity-input-generation-scripts#generate_vel_filespy-usage).
+2. Generation of velocity data by **subsampling the data array**: [`generate_subsampling_vel_files.py` usage](Velocity-input-generation-scripts#generate_subsampling_vel_filespy-usage)
+3. Generation of velocity data by **subsampling the data array and adjusting STDVX and STDVY** with absolute velocity differences between MEaSUREs minus ITSLive data products. Only available for the ITSLive data product. [`generate_itslive_std_adjusted.py` usage](Velocity-input-generation-scripts#generate_itslive_std_adjustedpy-usage)
 
 
-[Configuration files (toml's) generator for *l-curve* experiments]()
+[Configuration files (toml's) generator for *l-curve* experiments](Configuration-files-generator-for-l-curve-experiments)
 --------------------------------------------------------------------
 
 The inverse model of `fenics_ice` uses [**L-BFGS**](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.fmin_l_bfgs_b.html#scipy.optimize.fmin_l_bfgs_b) to minimize the cost function (*J<sup>c</sup><sub>mis</sub>*) of the model-observations misfit. Parameters for L-BFGS include but not limited to:
@@ -112,5 +112,5 @@ To conduct sensitivity experiments on these parameters we need to generate diffe
 
 There are two ways to generate *l-curves* for the different priors:
 
-1. *l-curves* by varying `gamma`'s and `delta`'s over a specific range using [param_sweep.py usage]().
-2. *l-curves* by varying the covariance (`C_0`) and length scales (`L`) over a specific range using [param_sweep_cov.py usage]().
+1. *l-curves* by varying `gamma`'s and `delta`'s over a specific range using [param_sweep.py usage](Configuration-files-generator-for-l-curve-experiments).
+2. *l-curves* by varying the covariance (`C_0`) and length scales (`L`) over a specific range using [param_sweep_cov.py usage](Configuration-files-generator-for-l-curve-experiments).
