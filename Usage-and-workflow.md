@@ -30,7 +30,7 @@ To generate each of these fields and the model mesh over the study region we use
   - [MEaSUREs v2.0](https://nsidc.org/sites/nsidc.org/files/NSIDC-0484-V002-UserGuide.pdf) 
   - [ITSLive Antarctica v2.0](https://its-live.jpl.nasa.gov/)
 - The SMB is taken as constant, a gridded data set equal to: 0.38 mm s.le.
-- The initial guess of the sliding parameter is also constant and set to 15 :math:`m^{-1/6}yr^{1/6}`.
+- The initial guess of the sliding parameter is also constant and set to 15 _m^{-1/6}_ _yr^{1/6}_.
 - For estimating the initial guess of B glen (beta), we use temperature and elevation data provided by Frank Pattyn (*press comm*, [Frank Pattyn, 2010](http://homepages.ulb.ac.be/~fpattyn/papers/Pattyn2010_EPSL.pdf), `Temperature.mat` and `Z.mat` data sets).
 
 All these data sets are stored under: `/exports/csce/datastore/geos/groups/geos_iceocean/brecinos/ice_data/`.
