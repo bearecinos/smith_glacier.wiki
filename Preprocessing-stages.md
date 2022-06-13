@@ -85,9 +85,9 @@ Beta first guess from F. Pattyn method
 
 There are several ways of generate the velocity input data:
 
-1. Generation of velocity data using the **complete data array**. [`generate_vel_files.py` usage]().
-2. Generation of velocity data by **subsampling the data array**: [`generate_subsampling_vel_files.py` usage]()
-3. Generation of velocity data by **subsampling the data array and adjusting STDVX and STDVY** with absolute velocity differences between MEaSUREs minus ITSLive data products. Only available for the ITSLive data product. [`generate_itslive_std_adjusted.py` usage]()
+1. Generation of velocity data using the **complete data array**. [`generate_vel_files.py` usage](Velocity-input-generation-scripts).
+2. Generation of velocity data by **subsampling the data array**: [`generate_subsampling_vel_files.py` usage](Velocity-input-generation-scripts)
+3. Generation of velocity data by **subsampling the data array and adjusting STDVX and STDVY** with absolute velocity differences between MEaSUREs minus ITSLive data products. Only available for the ITSLive data product. [`generate_itslive_std_adjusted.py` usage](Velocity-input-generation-scripts)
 
 
 [Configuration files (toml's) generator for *l-curve* experiments]()
