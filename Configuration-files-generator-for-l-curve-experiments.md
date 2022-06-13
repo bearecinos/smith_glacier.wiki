@@ -52,4 +52,4 @@ sweep_delta_beta_gnd.sh
 
 Additionally, the script creates a new output directory under $OUTPUT_DIR where the inversion output for each `.toml` run will get stored: `~/smith_glacier/output/04_run_inv_lcurves/delta_beta_gnd`
 
-To understand how to run `sweep_delta_beta_gnd.sh` please check the [Running stages](Running-stages) docs.
+To understand how to run `sweep_delta_beta_gnd.sh` please check the [Running experiments](Running-experiments) docs.

@@ -22,7 +22,9 @@ Resources
 - [Introduction](Introduction)
 - [Installation](How-to-install)
 - [Usage and Workflow](Usage-and-workflow)
-- [Runing stages](Running-stages)
+- [Preparing input data](Preprocessing-stages)
+- [Running experiments](Running-experiments)
+- [Plotting stages]()
 
 Repository structure:
 ---------------------
