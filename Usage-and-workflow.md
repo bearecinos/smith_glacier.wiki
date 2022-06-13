@@ -1,4 +1,4 @@
-Meshtools
+Ficetools
 ---------
 
 `ficetools` has become an inner python module that host various useful functions for the pre-processing stages, handling files and plotting routines. The functions are distributed over different python scripts labeled according to their usage:

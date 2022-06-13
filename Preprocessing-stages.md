@@ -112,5 +112,5 @@ To conduct sensitivity experiments on these parameters we need to generate diffe
 
 There are two ways to generate *l-curves* for the different priors:
 
-1. *l-curves* by varying `gamma`'s and `delta`'s over a specific range using [param_sweep.py usage](Configuration-files-generator-for-l-curve-experiments).
+1. *l-curves* by varying `gamma`'s and `delta`'s over a specific range using [param_sweep.py usage](Configuration-files-generator-for-l-curve-experiments#param_sweeppy-usage).
 2. *l-curves* by varying the covariance (`C_0`) and length scales (`L`) over a specific range using [param_sweep_cov.py usage](Configuration-files-generator-for-l-curve-experiments).

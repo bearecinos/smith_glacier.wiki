@@ -35,7 +35,7 @@ The code below it's an example of how to use `param_sweep.py` to generate differ
 (fice_tool) $ python param_sweep.py -conf '~/full_path_to/config.ini' -name_toml_template 'smith_template.toml' -target_param 'delta_beta_gnd' -name_sweep 'dbg' -min 1e-07 -max 1e01
 ~~~
 
-`param_sweep.py` will output to `../scripts/run_stages/run_lcurves`. It will generate all `.tomls` needed for each parameter value run, between the range specified (-min, -max, inclusive). For this example the folder is called `tomls_delta_beta_gnd` and contains the following:
+`param_sweep.py` will output to `../scripts/run_experiments/run_lcurves`. It will generate all `.tomls` needed for each parameter value run, between the range specified (-min, -max, inclusive). For this example the folder is called `tomls_delta_beta_gnd` and contains the following:
 
 ~~~
 smith_template_dbg_1e+00.toml
@@ -53,3 +53,7 @@ sweep_delta_beta_gnd.sh
 Additionally, the script creates a new output directory under $OUTPUT_DIR where the inversion output for each `.toml` run will get stored: `~/smith_glacier/output/04_run_inv_lcurves/delta_beta_gnd`
 
 To understand how to run `sweep_delta_beta_gnd.sh` please check the [Running experiments](Running-experiments) docs.
+
+
+param_sweep_cov.py usage
+------------------------

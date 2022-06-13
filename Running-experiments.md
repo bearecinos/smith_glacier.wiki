@@ -1,11 +1,11 @@
 Run inversion
 -------------
 
-Files needed for the inversion can be found under `~/smith_glacier/scripts/run_stages/run_inversion`
+Files needed for the inversion can be found under `~/smith_glacier/scripts/run_experiments/run_workflow/run_inversion`
 
-- [`run_inv.sh`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/run_stages/run_inversion/run_inv.sh): is a poorly coded bash script that gathers all the input generated in the preprocessing stages, saves the data in the right input path and executes the `python $FENICS_ICE_BASE_DIR/runs/run_inv.py` command.
+- [`run_inv.sh`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/run_experiments/run_workflow/run_inversion/run_inv.sh): is a poorly coded bash script that gathers all the input generated in the preprocessing stages, saves the data in the right input path and executes the `python $FENICS_ICE_BASE_DIR/runs/run_inv.py` command.
 
-- [`smith.toml`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/run_stages/run_inversion/smith.toml): `fenics_ice` configuration file for the inversion run.
+- [`smith.toml`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/run_experiments/run_workflow/smith.toml): `fenics_ice` configuration file for the inversion run.
 
 ~~~
 (fice_tool) $ cd $RUN_CONFIG_DIR/run_inversion
@@ -21,7 +21,7 @@ Run *l-curve* experiments
 -------------------------
 
 All files needed to run the *l-curve* experiments are generated in the pre-processing stage [`../prepro_stages/03_generate_l_curves_input`](https://github.com/bearecinos/smith_glacier/tree/main/scripts/prepro_stages/03_generate_l_curves_input).
-To run a particular experiment go the parameter folder under `../run_stages/run_lcurves/tomls_*parameter`. e.g. for `delta_beta_gnd` we end up with a folder called `tomls_delta_beta_gnd`:
+To run a particular experiment go the parameter folder under `../run_experiments/run_lcurves/run_lcurves/tomls_*parameter`. e.g. for `delta_beta_gnd` we end up with a folder called `tomls_delta_beta_gnd`:
 
 ~~~
 $ cd tomls_delta_beta_gnd

@@ -29,10 +29,10 @@ Resources
 Repository structure:
 ---------------------
 
-- `meshtools`: A set of tools for mesh and input data generation.
+- `ficetools`: A set of tools for mesh and input data generation.
 - `scripts`: Python and bash scripts to run each data processing stage.
-   - `prepro_stages`: Python scripts to generate the input data cropped to the study region for all model run stages.
-   - `run_stages`: Bash scrips and `.toml` configuration files for each run stage of fenics_ice.
+   - `prepro_stages`: Python scripts to generate the input data cropped to the study region for all the model stages.
+   - `run_experiments`: Bash scrips and `.toml` configuration files for each run experiment and stage of fenics_ice.
    - `plot_stages`: An alternative to Paraview to visualize the model input and output data with matplotlib.
 - `config.ini`: Configuration file for paths to input and output data.
 - `setpaths.sh`: Global paths to repository and repository directories.
