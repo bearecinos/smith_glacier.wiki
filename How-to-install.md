@@ -85,12 +85,13 @@ brecinos@shin:~$ which conda
 /opt/conda/condabin/conda
 ~~~
 
-2. Change `$FENICS_ICE_BASE_DIR` to the location that you want the model to be installed in Shin (e.g. `/scratch/local/username/`)
+2. Change `$FENICS_ICE_BASE_DIR` to the location that you want the model to be installed in (e.g. `/scratch/local/username/`) and create a new variable for your `/tmp/` folder:
 
 > To keep my Bow installation intact I commented out the previous directory set up.
 ~~~
 #export FENICS_ICE_BASE_DIR="/exports/csce/datastore/geos/users/brecinos/fenics_ice"
 export FENICS_ICE_BASE_DIR="/scratch/local/brecinos/fenics_ice"
+export TMPDIR="/scratch/local/brecinos/tmp/"
 ~~~
 
 3. Exit the entire geos server and log back, in this way you will be loading your new `.bashrc` set up.
