@@ -47,6 +47,124 @@ or by running the test in parallel:
 export FENICS_ICE_BASE_DIR="path/to/fenics_ice"
 ~~~
 
+
+`fenics_ice` manual installation for Shin server
+-------------------------
+
+To use Shin geos server we need to install `fenics_ice` step by step:
+
+1. Make sure you are using the conda installation that comes with Shin. This can be achieve by commenting out from your `.bashrc` any lines that has a conda set up:
+
+~~~
+vim .bashrc
+~~~
+
+Comment out any of the following lines:
+
+~~~
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+#__conda_setup="$('/exports/csce/datastore/geos/users/brecinos/miniconda3/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
+#if [ $? -eq 0 ]; then
+#    eval "$__conda_setup"
+#else
+#    if [ -f "/exports/csce/datastore/geos/users/brecinos/miniconda3/etc/profile.d/conda.sh" ]; then
+#        . "/exports/csce/datastore/geos/users/brecinos/miniconda3/etc/profile.d/conda.sh"
+#    else
+#        export PATH="/exports/csce/datastore/geos/users/brecinos/miniconda3/bin:$PATH"
+#    fi
+#fi
+#unset __conda_setup
+# <<< conda initialize <<<
+~~~
+
+Now if you do `which conda` you should see:
+
+~~~
+brecinos@shin:~$ which conda
+/opt/conda/condabin/conda
+~~~
+
+2. Change `$FENICS_ICE_BASE_DIR` to the location that you want the model to be installed in Shin (e.g. `/scratch/local/username/`)
+
+> To keep my Bow installation intact I commented out the previous directory set up.
+~~~
+#export FENICS_ICE_BASE_DIR="/exports/csce/datastore/geos/users/brecinos/fenics_ice"
+export FENICS_ICE_BASE_DIR="/scratch/local/brecinos/fenics_ice"
+~~~
+
+3. Exit the entire geos server and log back, in this way you will be loading your new `.bashrc` set up.
+
+4. Now clone the repository in `/scratch/local/brecinos/`:
+
+~~~
+cd $FENICS_ICE_BASE_DIR
+git clone git@github.com:EdiGlacUQ/fenics_ice.git
+~~~
+
+5. Modify the environment name in the `environment.yml` file `vim environment.yml`:
+
+~~~
+name: fenics_ice_shin
+~~~
+
+6. Now we create the environment step by step:
+
+~~~
+cd $FENICS_ICE_BASE_DIR
+
+brecinos@shin:/scratch/local/brecinos/fenics_ice$ export FENICS_ICE_BASE_DIR="$PWD"
+brecinos@shin:/scratch/local/brecinos/fenics_ice$ export INSTALL_DIR=$(dirname "$PWD") #parent directory
+~~~
+
+7. Create new conda environment, with the new name `fenics_ice_shin`:
+
+~~~
+brecinos@shin:/scratch/local/brecinos/fenics_ice$ conda env create -f $FENICS_ICE_BASE_DIR/environment.yml
+~~~
+
+8. Activate the new environment: 
+
+~~~
+conda activate fenics_ice_shin
+~~~
+
+9. Go to where the environment is stored, by using conda prefix:
+~~~
+cd $CONDA_PREFIX
+~~~
+
+You should be in this directory: `/scratch/brecinos/.conda/envs/fenics_ice_shin`
+
+10. Make some extra directories to complete the conda set up:
+~~~
+mkdir -p ./etc/conda/activate.d
+mkdir -p ./etc/conda/deactivate.d
+touch ./etc/conda/activate.d/env_vars.sh
+touch ./etc/conda/deactivate.d/env_vars.sh
+echo "export OMP_NUM_THREADS=1" > ./etc/conda/activate.d/env_vars.sh
+echo "unset OMP_NUM_THREADS" > ./etc/conda/deactivate.d/env_vars.sh
+~~~
+
+11. Back to the installation directory:
+~~~
+cd $INSTALL_DIR
+~~~
+
+12. Install tlm_adjoint:
+
+~~~
+git clone https://github.com/EdiGlacUQ/tlm_adjoint.git
+cd $INSTALL_DIR/tlm_adjoint
+~~~
+
+13. Point the conda env to tlm_adjoint & fenics_ice:
+
+~~~
+conda develop $INSTALL_DIR/tlm_adjoint
+conda develop $FENICS_ICE_BASE_DIR
+~~~
+
 `MMGTools` installation
 -----------------------
 The code also requires a local [MMGTools](http://www.mmgtools.org/) installation to create the adaptive mesh. The best way of installing this extra software is to download the binaries for linux from this [link](http://www.mmgtools.org/mmg-remesher-downloads).
