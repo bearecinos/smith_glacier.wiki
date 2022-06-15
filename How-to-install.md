@@ -155,7 +155,7 @@ cd $INSTALL_DIR
 cd $INSTALL_DIR/tlm_adjoint
 ~~~
 
-13. Point the conda env to `tlm_adjoint` & `fenics_ice`:
+13. Point to the conda env your `tlm_adjoint` & `fenics_ice`:
 
 ~~~
 conda develop $INSTALL_DIR/tlm_adjoint
