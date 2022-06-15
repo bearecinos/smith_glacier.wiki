@@ -53,13 +53,13 @@ export FENICS_ICE_BASE_DIR="path/to/fenics_ice"
 
 To use Shin geos server we need to install `fenics_ice` step by step:
 
-1. Make sure you are using the conda installation that comes with Shin. This can be achieve by commenting out from your `.bashrc` any lines that has a conda set up:
+1. Make sure you are using the conda installation that comes with Shin. This can be achieve by commenting out from your `.bashrc` any lines that state a conda set up:
 
 ~~~
 vim .bashrc
 ~~~
 
-Comment out any of the following lines:
+Comment out all the following lines:
 
 ~~~
 # >>> conda initialize >>>
