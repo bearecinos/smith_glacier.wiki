@@ -92,8 +92,7 @@ brecinos@shin:~$ which conda
 /opt/conda/condabin/conda
 ~~~
 
-
-4. Go to your `fenics_ice` repo
+4. Go to your `fenics_ice` repo.
 
 ~~~
 cd $FENICS_ICE_BASE_DIR
