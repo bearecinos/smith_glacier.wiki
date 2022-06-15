@@ -166,6 +166,57 @@ conda develop $INSTALL_DIR/tlm_adjoint
 conda develop $FENICS_ICE_BASE_DIR
 ~~~
 
+## Notes on conda environments:
+
+After the installation in shin you can keep using your own conda installation (don't forget to uncomment the conda set up for this on your `.bashrc`) and activate the `fenics_ice_shin` environment as a virtualenv:
+
+~~~
+which conda
+/scratch/brecinos/.conda/envs/fenics_ice_shin/bin/conda
+
+brecinos@shin:~$ conda info --envs
+# conda environments:
+#
+base           *  /exports/csce/datastore/geos/users/brecinos/miniconda3
+fenics_ice        /exports/csce/datastore/geos/users/brecinos/miniconda3/envs/fenics_ice
+fice_toolbox      /exports/csce/datastore/geos/users/brecinos/miniconda3/envs/fice_toolbox
+ficetools_new     /exports/csce/datastore/geos/users/brecinos/miniconda3/envs/ficetools_new
+oggm_env          /exports/csce/datastore/geos/users/brecinos/miniconda3/envs/oggm_env
+test_gmsh         /exports/csce/datastore/geos/users/brecinos/miniconda3/envs/test_gmsh
+testing_uniconda  /exports/csce/datastore/geos/users/brecinos/miniconda3/envs/testing_uniconda
+                  /scratch/brecinos/.conda/envs/fenics_ice_shin
+~~~
+
+Now we can activate any of the environments as a python virtualenv:
+~~~
+source /scratch/brecinos/.conda/envs/fenics_ice_shin/bin/activate
+~~~
+
+To verify that we are using the correct virtualenv: 
+
+~~~
+(base) brecinos@shin:~/fenics_ice$ which python
+/scratch/brecinos/.conda/envs/fenics_ice_shin/bin/python
+~~~
+
+Because we are not using conda to activate the environment we don't see the name in "()". But if we do `conda info --envs` we see that our new environment is activated:
+
+~~~
+(base) brecinos@shin:/exports/csce/datastore/geos/users/brecinos/fenics_ice$ conda info --envs
+# conda environments:
+#
+         /exports/csce/datastore/geos/users/brecinos/miniconda3
+         /exports/csce/datastore/geos/users/brecinos/miniconda3/envs/fenics_ice
+         /exports/csce/datastore/geos/users/brecinos/miniconda3/envs/fice_toolbox
+         /exports/csce/datastore/geos/users/brecinos/miniconda3/envs/ficetools_new
+         /exports/csce/datastore/geos/users/brecinos/miniconda3/envs/oggm_env
+         /exports/csce/datastore/geos/users/brecinos/miniconda3/envs/test_gmsh
+         /exports/csce/datastore/geos/users/brecinos/miniconda3/envs/testing_uniconda
+base     *  /scratch/brecinos/.conda/envs/fenics_ice_shin
+~~~
+
+We also don't need to clone again `fenis_ice` or change our `$FENICS_ICE_BASE_DIR` if a version of the repository is already accessible via shin.
+
 `MMGTools` installation
 -----------------------
 The code also requires a local [MMGTools](http://www.mmgtools.org/) installation to create the adaptive mesh. The best way of installing this extra software is to download the binaries for linux from this [link](http://www.mmgtools.org/mmg-remesher-downloads).
