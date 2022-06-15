@@ -85,25 +85,23 @@ brecinos@shin:~$ which conda
 /opt/conda/condabin/conda
 ~~~
 
-2. Change `$FENICS_ICE_BASE_DIR` to the location that you want the model to be installed in (e.g. `/scratch/local/username/`) and create a new variable for your `/tmp/` folder:
+2. Create a new variable for your `/tmp/` folder:
 
 > To keep my Bow installation intact I commented out the previous directory set up.
 ~~~
-#export FENICS_ICE_BASE_DIR="/exports/csce/datastore/geos/users/brecinos/fenics_ice"
 export FENICS_ICE_BASE_DIR="/scratch/local/brecinos/fenics_ice"
 export TMPDIR="/scratch/local/brecinos/tmp/"
 ~~~
 
-3. Exit the entire geos server and log back, in this way you will be loading your new `.bashrc` set up.
+3. Exit the entire geos server and log back in, to load the new set up of your `.bashrc`.
 
-4. Now clone the repository in `/scratch/local/brecinos/`:
+4. Go to your `fenics_ice` repo
 
 ~~~
 cd $FENICS_ICE_BASE_DIR
-git clone git@github.com:EdiGlacUQ/fenics_ice.git
 ~~~
 
-5. Modify the environment name in the `environment.yml` file `vim environment.yml`:
+5. Modify the environment name in the yml file `environment.yml` via `vim environment.yml`:
 
 ~~~
 name: fenics_ice_shin
@@ -114,14 +112,14 @@ name: fenics_ice_shin
 ~~~
 cd $FENICS_ICE_BASE_DIR
 
-brecinos@shin:/scratch/local/brecinos/fenics_ice$ export FENICS_ICE_BASE_DIR="$PWD"
-brecinos@shin:/scratch/local/brecinos/fenics_ice$ export INSTALL_DIR=$(dirname "$PWD") #parent directory
+brecinos@shin:~/fenics_ice$ export FENICS_ICE_BASE_DIR="$PWD"
+brecinos@shin:~/fenics_ice$ export INSTALL_DIR=$(dirname "$PWD") #parent directory
 ~~~
 
 7. Create new conda environment, with the new name `fenics_ice_shin`:
 
 ~~~
-brecinos@shin:/scratch/local/brecinos/fenics_ice$ conda env create -f $FENICS_ICE_BASE_DIR/environment.yml
+brecinos@shin:~/fenics_ice$ conda env create -f $FENICS_ICE_BASE_DIR/environment.yml
 ~~~
 
 8. Activate the new environment: 
@@ -137,7 +135,7 @@ cd $CONDA_PREFIX
 
 You should be in this directory: `/scratch/brecinos/.conda/envs/fenics_ice_shin`
 
-10. Make some extra directories to complete the conda set up:
+10. Make some extra directories to complete the conda set up, copy and paste line by line:
 ~~~
 mkdir -p ./etc/conda/activate.d
 mkdir -p ./etc/conda/deactivate.d
@@ -152,14 +150,13 @@ echo "unset OMP_NUM_THREADS" > ./etc/conda/deactivate.d/env_vars.sh
 cd $INSTALL_DIR
 ~~~
 
-12. Install tlm_adjoint:
+12. Point to the conda env your `tlm_adjoint` installation:
 
 ~~~
-git clone https://github.com/EdiGlacUQ/tlm_adjoint.git
 cd $INSTALL_DIR/tlm_adjoint
 ~~~
 
-13. Point the conda env to tlm_adjoint & fenics_ice:
+13. Point the conda env to `tlm_adjoint` & `fenics_ice`:
 
 ~~~
 conda develop $INSTALL_DIR/tlm_adjoint
@@ -187,7 +184,7 @@ testing_uniconda  /exports/csce/datastore/geos/users/brecinos/miniconda3/envs/te
                   /scratch/brecinos/.conda/envs/fenics_ice_shin
 ~~~
 
-Now we can activate any of the environments as a python virtualenv:
+Now we can activate the previous environment as a python virtualenv:
 ~~~
 source /scratch/brecinos/.conda/envs/fenics_ice_shin/bin/activate
 ~~~
@@ -199,7 +196,7 @@ To verify that we are using the correct virtualenv:
 /scratch/brecinos/.conda/envs/fenics_ice_shin/bin/python
 ~~~
 
-Because we are not using conda to activate the environment we don't see the name in "()". But if we do `conda info --envs` we see that our new environment is activated:
+Because we are not using conda to activate the environment we don't see the name in "()". But if we do `conda info --envs`, we see that our new environment is activated by the position of the `*`:
 
 ~~~
 (base) brecinos@shin:/exports/csce/datastore/geos/users/brecinos/fenics_ice$ conda info --envs
@@ -215,7 +212,8 @@ Because we are not using conda to activate the environment we don't see the name
 base     *  /scratch/brecinos/.conda/envs/fenics_ice_shin
 ~~~
 
-We also don't need to clone again `fenis_ice` or change our `$FENICS_ICE_BASE_DIR` if a version of the repository is already accessible via shin.
+We also don't need to clone again `fenis_ice` or change our `$FENICS_ICE_BASE_DIR` if a version of the repository is already accessible via shin. Sadly, on shin the other environments installed via our own conda do not work. We can activate them but the test fail due to incompatible binaries from the python dependencies between shin and bow server.
+
 
 `MMGTools` installation
 -----------------------
