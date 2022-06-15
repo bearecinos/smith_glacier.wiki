@@ -164,7 +164,11 @@ conda develop $FENICS_ICE_BASE_DIR
 
 ## Notes on conda environments:
 
-After the installation in shin you can keep using your own conda installation (don't forget to uncomment the conda set up for this on your `.bashrc`) and activate the `fenics_ice_shin` environment as a virtualenv:
+After the installation in shin you can keep using your own conda installation and activate the `fenics_ice_shin` environment as a virtualenv.
+
+For this **don't forget to uncomment the conda set up** in your `.bashrc`, exit completely to your local shell and go back in.
+
+Then type the following onto the shell:
 
 ~~~
 which conda
@@ -183,12 +187,13 @@ testing_uniconda  /exports/csce/datastore/geos/users/brecinos/miniconda3/envs/te
                   /scratch/brecinos/.conda/envs/fenics_ice_shin
 ~~~
 
-Now we can activate the previous environment as a python virtualenv:
+Now we see the new environment created using the Shin conda installation, we can activate this environment as a python virtualenv by:
+
 ~~~
 source /scratch/brecinos/.conda/envs/fenics_ice_shin/bin/activate
 ~~~
 
-To verify that we are using the correct virtualenv: 
+To verify that we are using the correct virtualenv, we check the python path: 
 
 ~~~
 (base) brecinos@shin:~/fenics_ice$ which python
@@ -211,7 +216,7 @@ Because we are not using conda to activate the environment we don't see the name
 base     *  /scratch/brecinos/.conda/envs/fenics_ice_shin
 ~~~
 
-We also don't need to clone again `fenis_ice` or change our `$FENICS_ICE_BASE_DIR` if a version of the repository is already accessible via shin. Sadly, on shin the other environments installed via our own conda do not work. We can activate them but the test fail due to incompatible binaries from the python dependencies between shin and bow server.
+We also don't need to clone again `fenis_ice` or change our `$FENICS_ICE_BASE_DIR` if a version of the repository is already accessible via shin (same goes for `tlm_adjoint`). Sadly, on shin the other environments installed via our own conda do not work. We can activate them but the tests will fail due to incompatible of binary files from the python dependencies and the difference of OS between shin and bow server.
 
 
 `MMGTools` installation
