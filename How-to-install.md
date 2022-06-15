@@ -87,7 +87,6 @@ brecinos@shin:~$ which conda
 
 2. Create a new variable for your `/tmp/` folder:
 
-> To keep my Bow installation intact I commented out the previous directory set up.
 ~~~
 export FENICS_ICE_BASE_DIR="/scratch/local/brecinos/fenics_ice"
 export TMPDIR="/scratch/local/brecinos/tmp/"
