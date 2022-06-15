@@ -78,21 +78,20 @@ Comment out any of the following lines:
 # <<< conda initialize <<<
 ~~~
 
-Now if you do `which conda` you should see:
-
-~~~
-brecinos@shin:~$ which conda
-/opt/conda/condabin/conda
-~~~
-
-2. Create a new variable for your `/tmp/` folder:
+And create a new variable for your `/tmp/` folder:
 
 ~~~
 export FENICS_ICE_BASE_DIR="/scratch/local/brecinos/fenics_ice"
 export TMPDIR="/scratch/local/brecinos/tmp/"
 ~~~
 
-3. Exit the entire geos server and log back in, to load the new set up of your `.bashrc`.
+3. Exit the entire geos server and log back in, to load the new set up of your `.bashrc`, and check the new conda.
+
+~~~
+brecinos@shin:~$ which conda
+/opt/conda/condabin/conda
+~~~
+
 
 4. Go to your `fenics_ice` repo
 
