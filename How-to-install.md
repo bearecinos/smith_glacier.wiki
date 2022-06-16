@@ -255,7 +255,7 @@ conda create --name fice_tools --clone fenics_ice
 > **Note:** cloning the environment is not necessary, is just if you want to keep the environments separate.
 
 ~~~
-(fice_tools)$ pip install affine configobj gmsh==4.9.5 shapely xarray rasterio pyproj joblib toml-cli
+(fice_tools)$ pip install affine configobj gmsh==4.8.4 shapely xarray rasterio pyproj joblib toml-cli
 ~~~
 
 or 
