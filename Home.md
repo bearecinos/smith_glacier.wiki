@@ -39,6 +39,10 @@ Repository structure:
 - `setpaths.sh`: Global paths to repository and repository directories.
 
 
-Citation for this repository:
+Citation for the current version of this repository:
 
 [![DOI](https://zenodo.org/badge/417440075.svg)](https://zenodo.org/badge/latestdoi/417440075)
+
+Citation for the latest Fenics_ice version:
+
+[![DOI](https://zenodo.org/badge/101511241.svg)](https://zenodo.org/badge/latestdoi/101511241)
