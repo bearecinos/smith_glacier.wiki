@@ -6,11 +6,11 @@ There are several ways of generate the velocity input data:
 1. Generation of velocity data using the **complete data array**. [`generate_vel_files.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/02_gridded_data/generate_vel_files.py)
 2. Generation of velocity data by **subsampling the data array**: [`generate_subsampling_vel_files.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/02_gridded_data/generate_subsampling_vel_files.py)
 3. Generation of velocity data by **subsampling the data array and adjusting STDVX and STDVY** with absolute velocity differences between MEaSUREs minus ITSLive. Only available for the ITSLive data product, and it is also possible to output the **complete data set**. [`generate_itslive_std_adjusted.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/02_gridded_data/generate_itslive_std_adjusted.py)
-
-`generate_vel_files.py` usage 
+4. Generation of a validation velocity data set from MEaSUREs. 
+`generate_measures_test_data.py`  (to be documented)
 -----------------------------
 
-Crops satellite velocities for individual years (e.g. 2014) and composite means from different velocity data products to an area extent defined for the smith glacier experiment.
+Crops satellite velocities for individual years (e.g. 2014) and composite means from different velocity data products to an area extent defined for the Ice streams experiment domain.
 
 Options for the composite velocity mosaic:
 - MEaSUREs
@@ -85,7 +85,7 @@ The `-error-factor` in this case, as is not specified at the command line is the
 `generate_itslive_std_adjusted.py` usage
 -----------------------------------------
 
-Crops ITSLive velocity data to the smith glacier domain for a mosaic and cloud point data distribution. By default, this script will always use ITSLive data and always provide cloud a cloud point data distribution.
+Crops ITSLive velocity data to the Ice streams domain for a mosaic and cloud point data distribution. By default, this script will always use ITSLive data and always provide cloud a cloud point data distribution.
 
 Additionally, the STD of each vel component STDVX and STDVY it's always adjusted with the absolute difference between MEaSUREs 2014 and ITSLive 2014 velocity components.
 

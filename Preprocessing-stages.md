@@ -64,7 +64,7 @@ There are several scripts in [`/smith_glacier/scripts/prepro_stages/02_gridded_d
 Generate input data from BedMachine
 -----------------------------------
 
-- [`bedsurf_smith_bedmachine.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/02_gridded_data/bedsurf_smith_bedmachine.py): generates **bed, surface and thick** estimates in the Smith Glacier study domain from BedMachine data. A filter can be also applied to the bed topography (`default=0.0`)
+- [`bedsurf_smith_bedmachine.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/02_gridded_data/bedsurf_smith_bedmachine.py): generates **bed, surface and thick** estimates in the Ice streams study domain from BedMachine data. A filter can be also applied to the bed topography (`default=0.0`)
 
 ~~~
 (fice_tools) $ cd smith_glacier/scripts/prepro_stages/02_gridded_data
@@ -74,7 +74,7 @@ Generate input data from BedMachine
 Beta first guess from F. Pattyn method
 --------------------------------------
 
-- [`b_bar_calculation.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/02_gridded_data/b_bar_calculation.py): this script will take the Temperature and Elevation data from [Frank Pattyn, 2010](http://homepages.ulb.ac.be/~fpattyn/papers/Pattyn2010_EPSL.pdf) and compute a first guess for beta, and it also generates a gridded constant Surface Mass Balance for the Smith glacier domain. 
+- [`b_bar_calculation.py`](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/02_gridded_data/b_bar_calculation.py): this script will take the Temperature and Elevation data from [Frank Pattyn, 2010](http://homepages.ulb.ac.be/~fpattyn/papers/Pattyn2010_EPSL.pdf) and compute a first guess for beta, and it also generates a gridded constant Surface Mass Balance for the Ice streams domain. 
 
 ~~~
 (fice_tools) $ python b_bar_calculation.py -conf '/full_path_to/config.ini'

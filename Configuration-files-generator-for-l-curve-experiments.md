@@ -23,7 +23,7 @@ There are two ways to generate *l-curves* for the different priors:
 1. *l-curves* by varying `gamma`'s and `delta`'s over a specific range using [param_sweep.py usage](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/03_generate_l_curves_input/param_sweep.py).
 2. *l-curves* by varying the covariance (`C_0`) and length scales (`L`) over a specific range using [param_sweep_cov.py usage](https://github.com/bearecinos/smith_glacier/blob/main/scripts/prepro_stages/03_generate_l_curves_input/param_sweep_cov.py).
 
-Both scripts require toml templates tha can be found under [`/smith_glacier/scripts/prepro_stages/03_generate_l_curves_input`](https://github.com/bearecinos/smith_glacier/tree/main/scripts/prepro_stages/03_generate_l_curves_input)
+Both scripts require toml templates that can be found under [`/smith_glacier/scripts/prepro_stages/03_generate_l_curves_input`](https://github.com/bearecinos/smith_glacier/tree/main/scripts/prepro_stages/03_generate_l_curves_input)
 
 > **Important**: Before running any of the scripts make sure you have the correct input and output directory in the toml templates, you can asure this by running the command: 
 > 
