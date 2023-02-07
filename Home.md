@@ -38,3 +38,7 @@ Repository structure:
 - `config.ini`: Local configuration file for paths to input and output data.
 - `setpaths.sh`: Global paths to repository and repository directories.
 
+
+Citation for this repository:
+
+[![DOI](https://zenodo.org/badge/417440075.svg)](https://zenodo.org/badge/latestdoi/417440075)
