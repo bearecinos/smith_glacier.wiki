@@ -117,7 +117,7 @@ conda create --name fice_tools --clone fenics_ice
 or 
 
 ~~~
-(fice_tools)$ conda install c conda-forge affine configobj gmsh shapely xarray rasterio toml-cli
+(fice_tools)$ conda install c conda-forge affine configobj gmsh shapely shapelysmooth xarray rasterio toml-cli
 ~~~
 
 - Install [salem](https://github.com/fmaussion/salem) library useful for plotting maps and dealing with coordinates. Here we use it to read in `.tiff` ITSLive velocity files into `xarray.Dataset`'s and to add lat and lon contours to the figures.
