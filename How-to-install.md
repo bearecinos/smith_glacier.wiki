@@ -128,6 +128,10 @@ or
 
 > If I forgot something please raise an issue!
 
+> If you install with conda shapelysmooth needs to be install via pip 
+~~~
+(fice_tools)$ pip install shapelysmooth
+~~~
 
 Install the `smith_glacier` repo
 -------------------------------
